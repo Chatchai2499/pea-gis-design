@@ -1001,6 +1001,27 @@ input::placeholder,textarea::placeholder,input::file-selector-button{font-family
 @media(max-width:760px){#rail button{font-size:10.5px}#studioHeader #printOpen,#studioHeader #jobsHome{flex-shrink:0}}
 @media(max-width:430px){.welcome>.mast:first-child span{display:none}}
 </style>
+<style>
+#homeActions #import12{background:var(--accent);border-color:transparent;color:white;padding-inline:14px;font-weight:600}
+body.dark9 #homeActions #import12{background:#7245cf}
+#homeActions #import12:hover{background:#5328a5}
+#status12,#info12{font-size:13px;line-height:1.65;padding:10px 14px;border-radius:10px;background:#864ce514;overflow-wrap:anywhere}
+#status12{margin-bottom:14px}
+#status12.bad12,#error12{color:#a62744}
+body.dark9 #status12.bad12,body.dark9 #error12{color:#ffacbd}
+#projectList .card7>div .export12{font-weight:600;background:#864ce515;color:var(--accent)}
+#projectList .card7>div .export12:hover{background:#864ce52b}
+#projectList .card7 .badge12{background:#864ce518;color:var(--accent);font-size:11px;padding:3px 8px;border-radius:6px;justify-self:start}
+#transfer12{width:min(450px,94vw);overflow-wrap:anywhere}
+#transfer12 h2{font-size:19px;margin:0 0 18px}
+#transfer12 strong{font-size:17px}
+#code12,#author12,#counts12{font-size:14px;margin:4px 0}
+#counts12{margin-top:14px;color:var(--accent);font-weight:500}
+#transfer12 .row5{justify-content:flex-end}
+#transfer12 button{padding:10px 15px;border-radius:10px}
+#transfer12 #accept12{background:#6433c5;color:white}
+@media(max-width:450px){#projectList .card7>div button{padding:9px 10px;font-size:13px}}
+</style>
 </head>
 <body>
 <div id="home">
@@ -1024,7 +1045,7 @@ input::placeholder,textarea::placeholder,input::file-selector-button{font-family
       <button id="createProject" disabled>＋ &nbsp; สร้างงานใหม่</button> <button id="browse7">ดูแผนที่ ↗</button>
     </div>
     <div class="mast"><h2>งานของฉัน</h2><small id="localState">กำลังเปิดพื้นที่จัดเก็บ…</small></div>
-    <div id="homeActions"><button id="dashOpen">แผนงาน / MJM</button><button id="open8">ข้อมูลแผนที่</button><button id="register6">ส่งออกทะเบียนงาน CSV</button></div><div id="projectList"></div>
+    <div id="homeActions"><button id="import12" disabled title="เปิดไฟล์งาน .pea.json จากเครื่องอื่น">↑ นำเข้างาน</button><input hidden type="file" accept=".json,application/json" id="file12"><button id="dashOpen">แผนงาน / MJM</button><button id="open8">ข้อมูลแผนที่</button><button id="register6">ส่งออกทะเบียนงาน CSV</button></div><div id="status12" role="status" hidden></div><div id="projectList"></div>
     <div id="loadingBase">กำลังเตรียมแผนที่และรายชื่อหม้อแปลง…</div>
   </div>
 </div>
@@ -1096,6 +1117,12 @@ input::placeholder,textarea::placeholder,input::file-selector-button{font-family
     <label><span id="formatLabel7">ละติจูด, ลองจิจูด</span><input id="xy7" required autocomplete="off" placeholder="15.12024, 104.72134"></label>
     <small id="coordError7" role="alert"></small><button class="go">ไปยังพิกัด</button>
   </form>
+</dialog>
+<dialog class="panel" id="transfer12" aria-labelledby="heading12">
+  <h2 id="heading12">ตรวจสอบก่อนนำเข้า</h2>
+  <strong id="title12"></strong><div id="code12"></div><div id="author12"></div>
+  <div id="counts12"></div><p id="info12"></p><p id="error12" role="alert"></p>
+  <div class="row5"><button id="cancel12" data-close>ยกเลิก</button><button id="accept12">นำเข้างาน</button></div>
 </dialog>
 <dialog id="remove7" class="panel"><h2>ลบงานนี้ออกจากเครื่อง?</h2><strong id="delTitle7"></strong>
 <p>แบบที่วาด รูปถ่าย และหน้าพิมพ์ของงานนี้จะถูกลบถาวรในเบราว์เซอร์นี้ ไฟล์ที่ส่งออกและข้อมูล GIS จะยังอยู่</p>
@@ -3378,15 +3405,7 @@ function paintLabels11(c){
       },true);
 
       // เปิดเฉพาะชุดงานสเก็ตช์ที่แอปสร้าง ตรวจทั้งชุดก่อนเปลี่ยนแบบปัจจุบัน
-      el("openDesign").onclick=()=>el("designFile").click();
-      const fileMsg=msg=>{el("fileNote").textContent=msg;command("ไฟล์",msg);};
-      el("designFile").onchange=async e=>{
-        const file=e.target.files[0];e.target.value="";
-        if(!file)return;
-        try{
-          if(file.size>100*1024*1024)throw Error("ไฟล์ใหญ่เกิน 100 MB");
-          const fc=JSON.parse((await file.text()).replace(/^\uFEFF/,""));
-          if(fc?.type!=="FeatureCollection"||!Array.isArray(fc.features)||!fc.features.length)throw Error("ไม่มีชิ้นงานในไฟล์");
+      function validateDesign12(fc){
           for(const ft of fc.features){
             const a=ft.properties,k=a?.kind;
             const valid=p=>Array.isArray(p) && p.length>=2 && p.slice(0,2).every(Number.isFinite) && Math.abs(p[0])<=180 && Math.abs(p[1])<=85;
@@ -3411,6 +3430,17 @@ function paintLabels11(c){
             }
             if(k==="new_circle")a.color=BLUE;
           }
+      }
+      el("openDesign").onclick=()=>el("designFile").click();
+      const fileMsg=msg=>{el("fileNote").textContent=msg;command("ไฟล์",msg);};
+      el("designFile").onchange=async e=>{
+        const file=e.target.files[0];e.target.value="";
+        if(!file)return;
+        try{
+          if(file.size>100*1024*1024)throw Error("ไฟล์ใหญ่เกิน 100 MB");
+          const fc=JSON.parse((await file.text()).replace(/^\uFEFF/,""));
+          if(fc?.type!=="FeatureCollection"||!Array.isArray(fc.features)||!fc.features.length)throw Error("ไม่มีชิ้นงานในไฟล์");
+          validateDesign12(fc);
           const items=decodeFeatures(fc);
           if(sketchLayer.graphics.length&&!confirm(`เปิดแบบ ${items.length} ชิ้นแทนงานปัจจุบันหรือไม่? สามารถกด Ctrl+Z เพื่อย้อนกลับ`))return;
           endEdit();stopPin();cadReset();sketchLayer.removeAll();sketchLayer.addMany(items);
@@ -3587,7 +3617,7 @@ async function bootProjects(){
       projects.set("legacy",{id:"legacy",no:"งานเดิม",name:"สเก็ตช์ก่อนแยกงาน",tx:"ระบุหม้อแปลง",fc,modified:Date.now()});
     }
   }catch{el("localState").textContent="อ่านงานเดิมไม่ได้ ยังเก็บสำเนาเดิมไว้";}
-  listJobs();el("createProject").disabled=false;
+  listJobs();el("createProject").disabled=false;el("import12").disabled=false;
 }
 function enterJob(item,fresh=false){
   let objects;
@@ -4870,6 +4900,102 @@ on("makePDF",async()=>{
 
 
 
+// One private, portable project. Map layers, catalog caches and other projects stay on the device.
+const transfer12=el("transfer12"),picker12=el("file12");
+let pending12=null,writing12=false;
+function status12(message,error=false){
+  const s=el("status12");
+  s.textContent=message;s.classList.toggle("bad12",error);s.hidden=!message;
+}
+function export12(item){
+  try{
+    const {id,deleted,imported12,...project}=item;
+    const file=new Blob([JSON.stringify({format:"pea-hky-project",version:1,exportedAt:new Date().toISOString(),project})],{type:"application/json"});
+    const link=document.createElement("a"),url=URL.createObjectURL(file);
+    link.href=url;
+    link.download="PEA_"+[item.no,item.name].map(x=>x.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,40)).join("_")+"_"+Date.now()+".pea.json";
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    status12("ส่งออก "+item.no+" แล้ว · เปิด “งานของฉัน” ที่ปลายทาง แล้วเลือก “นำเข้างาน” และไฟล์ .pea.json นี้");
+  }catch{status12("สร้างไฟล์งานไม่ได้ กรุณาลองอีกครั้ง",true)}
+}
+function parse12(text){
+  const obj=x=>x!==null&&typeof x==="object"&&!Array.isArray(x);
+  const str=x=>typeof x==="string",point=x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite);
+  const strings=x=>obj(x)&&Object.values(x).every(str);
+  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
+  let data;
+  try{data=JSON.parse(text.replace(/^\uFEFF/,""),(k,v)=>{
+    if(["__proto__","constructor","prototype"].includes(k)||typeof v==="number"&&!Number.isFinite(v))throw Error();
+    return v;
+  })}catch{throw Error("อ่านไฟล์ไม่ได้ กรุณาเลือกไฟล์ .pea.json ที่ส่งออกจากงานของฉัน")}
+  if(data?.type==="FeatureCollection")throw Error("ไฟล์ GeoJSON มีเฉพาะภาพวาด ให้เปิดงานแล้วเลือก เพิ่มเติม › เปิดแบบ หรือลองใช้ไฟล์ .pea.json");
+  check(data?.format==="pea-hky-project"&&data.version===1,"ไม่รองรับไฟล์นี้ กรุณาเลือกไฟล์ .pea.json รุ่น 1");
+  const p=data.project;
+  check(obj(p)&&["no","name","tx"].every(k=>str(p[k])&&p[k].trim())&&
+    ["worker","created","drawing"].every(k=>p[k]==null||str(p[k])),"รายละเอียดงานไม่ครบ");
+  const copy={};
+  for(const key of ["no","name","tx","worker","created","drawing","center","scale","scope","paper","sl9","fc"])
+    if(p[key]!=null)copy[key]=p[key];
+  check(!copy.scope||["all","fade","only","off"].includes(copy.scope),"โหมดแสดงวงจรไม่ถูกต้อง");
+  if(copy.center!=null)check(point(p.center)&&Math.abs(p.center[0])<=180&&Math.abs(p.center[1])<=90&&Number.isFinite(p.scale)&&p.scale>0,"มุมมองแผนที่ไม่ถูกต้อง");
+  const paper=copy.paper;
+  if(paper!=null)check(obj(paper)&&["A3","A4"].includes(paper.size)&&["land","port"].includes(paper.orientation)&&
+    Number.isFinite(paper.scale)&&paper.scale>=50&&paper.scale<=50000&&Array.isArray(paper.frames)&&paper.frames.every(point)&&
+    strings(paper.fields)&&Array.isArray(paper.qty)&&paper.qty.every(str),"ข้อมูลหน้าพิมพ์ไม่ถูกต้อง");
+  const sl=copy.sl9;
+  if(sl!=null)check(obj(sl)&&strings(sl.meta)&&obj(sl.edits)&&Object.values(sl.edits).every(strings)&&Array.isArray(sl.manual)&&
+    sl.manual.every(row=>strings(row)&&["id","desc","code","qty","remove","reuse"].every(k=>str(row[k]))),"ข้อมูลประมาณการ SL1 ไม่ถูกต้อง");
+  check(copy.fc?.type==="FeatureCollection"&&Array.isArray(copy.fc.features),"ไม่พบข้อมูลแผนผัง");
+  for(const f of copy.fc.features){
+    check(f?.type==="Feature"&&obj(f.properties)&&str(f.properties.kind)&&obj(f.geometry),"ข้อมูลชิ้นงานไม่ถูกต้อง");
+    for(const [key,v] of Object.entries(f.properties)){
+      check(v==null||["boolean","string","number"].includes(typeof v)||(["tail","pole"].includes(key)&&point(v)),"ข้อมูลสัญลักษณ์ไม่ถูกต้อง");
+    }
+  }
+  validateDesign12(copy.fc);
+  return copy;
+}
+on("import12",()=>{picker12.value="";picker12.click()});
+picker12.onchange=async()=>{
+  const file=picker12.files[0];if(!file||current||writing12)return;
+  el("import12").disabled=true;status12("กำลังตรวจไฟล์งาน…");
+  try{
+    if(!db5)throw Error("กรุณาเปิดการจัดเก็บข้อมูลในเบราว์เซอร์ก่อนนำเข้า");
+    const p=parse12(await file.text());
+    if(current)return;
+    const same=[...projects.values()].some(q=>q.no===p.no);
+    const features=p.fc.features;
+    el("title12").textContent=p.name;
+    el("code12").textContent=[p.no,p.drawing,p.tx].filter(Boolean).join("  ·  ");
+    el("author12").textContent=[p.worker,p.created?.replace("T"," ")].filter(Boolean).join("  ·  ");
+    el("counts12").textContent=[features.length+" ชิ้น",features.filter(f=>f.properties.kind==="note_photo").length+" รูป",
+      (p.paper?.frames.length||0)+" หน้าพิมพ์",p.sl9?"มีข้อมูล SL1":""].filter(Boolean).join("  ·  ");
+    el("info12").textContent=(same?"มีหมายเลขงานนี้แล้ว จะแยกเป็นสำเนาโดยเก็บงานเดิมไว้":"ระบบจะเพิ่มเป็นงานใหม่ในเบราว์เซอร์นี้")+" · ไฟล์งานจะไม่ถูกเผยแพร่บน GitHub";
+    el("accept12").textContent=same?"นำเข้าเป็นสำเนา":"นำเข้างาน";
+    pending12=p;status12("");el("error12").textContent="";transfer12.showModal();
+  }catch(err){status12(err.message||"ไม่สามารถอ่านไฟล์งานนี้ได้",true)}
+  finally{el("import12").disabled=false;picker12.value=""}
+};
+transfer12.oncancel=e=>{if(writing12)e.preventDefault()};
+transfer12.onclose=()=>{pending12=null};
+on("accept12",async()=>{
+  if(!pending12||writing12||current)return;
+  const accept=el("accept12"),cancel=el("cancel12");
+  writing12=accept.disabled=cancel.disabled=true;
+  const now=Date.now(),item={...pending12,modified:now,imported12:now,id:"import-"+now+"-"+Math.random()};
+  try{
+    await new Promise((ok,no)=>{
+      const tx=db5.transaction("jobs","readwrite");
+      tx.oncomplete=ok;tx.onabort=()=>no(tx.error);
+      tx.objectStore("jobs").add(item);
+    });
+    projects.set(item.id,item);listJobs();transfer12.close();
+    status12("นำเข้า "+item.no+" แล้ว · เลือกการ์ดงานด้านล่างเพื่อเขียนแบบต่อ");
+    el("projectList").querySelector(".open7")?.focus();
+  }catch(err){el("error12").textContent=err?.name==="QuotaExceededError"?"พื้นที่เก็บข้อมูลไม่พอ กรุณาเพิ่มพื้นที่ว่างแล้วลองอีกครั้ง":"บันทึกงานไม่ได้ งานเดิมยังอยู่ กรุณาลองอีกครั้ง"}
+  finally{writing12=accept.disabled=cancel.disabled=false}
+});
+
 function storeHome7(item,remove=false){
   if(!db5)return Promise.resolve();
   return new Promise((resolve,reject)=>{
@@ -4890,7 +5016,11 @@ function card7(item,open){
   });
   edit.className="edit7";del.className="delete7";
   edit.setAttribute("aria-label","แก้ไข "+item.name);del.setAttribute("aria-label","ลบ "+item.name);
-  actions.append(edit,del);box.append(open,actions);return box;
+  const save=btn("↓ ส่งออกงาน",()=>export12(item));
+  save.className="export12";save.title="ดาวน์โหลดไฟล์งาน .pea.json พร้อมรูปและข้อมูลหน้าพิมพ์";
+  save.setAttribute("aria-label","ส่งออกงาน "+item.name);
+  if(item.imported12){const badge=control("span","นำเข้า · "+new Date(item.imported12).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}));badge.className="badge12";open.prepend(badge)}
+  actions.append(save,edit,del);box.append(open,actions);return box;
 }
 async function saveHome7(item,info){
   const next={...item,...info,modified:Date.now()};
