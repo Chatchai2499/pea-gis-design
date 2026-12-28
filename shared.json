@@ -1,0 +1,6 @@
+---
+layout: null
+---
+[
+{% assign comma = false %}{% for file in site.static_files %}{% assign prefix = file.name | slice: 0, 6 %}{% if prefix == "share-" and file.name contains ".pea.json" %}{% if comma %},{% endif %}{{ file.name | jsonify }}{% assign comma = true %}{% endif %}{% endfor %}
+]

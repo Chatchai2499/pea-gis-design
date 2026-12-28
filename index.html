@@ -1022,6 +1022,36 @@ body.dark9 #status12.bad12,body.dark9 #error12{color:#ffacbd}
 #transfer12 #accept12{background:#6433c5;color:white}
 @media(max-width:450px){#projectList .card7>div button{padding:9px 10px;font-size:13px}}
 </style>
+<style>
+#tabs13{display:flex;gap:5px;margin-bottom:16px;padding:4px;background:#795ac313;border-radius:14px;width:fit-content}
+#tabs13 button{background:transparent;border:none;color:inherit;font-weight:600;font-size:15px;padding:10px 20px;border-radius:11px}
+#tabs13 button[aria-pressed=true],#share13 #prepare13,#share13 #upload13{background:#6434c5;color:white}
+#total13{display:inline-block;min-width:22px;font-size:12px;margin-left:4px;border-radius:10px;background:#906ed639;padding:1px 6px}
+#tabs13 button[aria-pressed=true] #total13{background:#ffffff2e}
+#home #projectList .card7>div button{padding:9px 11px;font-size:13px}
+#home #projectList .card7>div .shareBtn13{color:#fff;background:#6434c5}
+#shared13{margin-bottom:22px}
+#shared13 .row5{margin-bottom:12px;flex-wrap:wrap}
+#shared13 input{flex:1;min-width:150px;padding:10px 12px;border-radius:10px;border:1px solid var(--rule);font-size:16px}
+#shared13 .row5 button{padding:10px 12px;border-radius:10px}
+#catalog13{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:15px}
+#catalog13 .empty{grid-column:1/-1}
+#catalog13 .publicCard13{padding:18px;border-radius:15px;display:grid;gap:9px;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.publicCard13 b{font-size:17px}
+.publicCard13 span,.publicCard13 strong,#shareHelp13{color:var(--accent)}
+#catalog13 .publicCard13:hover{border-color:var(--accent);background:#906ed611;color:inherit}
+#hint13,.publicCard13 small,#shareDetails13{color:var(--dim9,#706783);font-size:13px}
+#share13{width:min(470px,95vw);font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+#share13 .mast{margin-bottom:10px}
+#share13 .mast h2{font-size:19px}
+#share13 p{padding:11px;border-radius:10px;background:#8655d511}
+#share13 #shareTitle13{font-size:17px}
+#share13 #prepare13,#share13 #upload13,#share13 #checkNow13{border:0;border-radius:10px;display:block;margin:10px 0;width:100%;text-align:center;padding:11px;text-decoration:none;font-weight:600}
+#share13 ol{padding-left:22px}
+#check13{font-size:13px;color:var(--accent)}
+#share13 [hidden],#home [hidden]{display:none!important}
+@media(max-width:540px){#tabs13{width:100%}#tabs13 button{flex:auto;padding:9px 5px;font-size:14px}#home #projectList .card7>div button{padding:9px 8px;font-size:12px}#shared13 input{flex-basis:100%}#share13{padding:16px}}
+</style>
 </head>
 <body>
 <div id="home">
@@ -1044,8 +1074,16 @@ body.dark9 #status12.bad12,body.dark9 #error12{color:#ffacbd}
       <div>พื้นที่ทำงาน &nbsp; / &nbsp; GIS 0513103</div><h1>ออกแบบบนแผนที่</h1>
       <button id="createProject" disabled>＋ &nbsp; สร้างงานใหม่</button> <button id="browse7">ดูแผนที่ ↗</button>
     </div>
-    <div class="mast"><h2>งานของฉัน</h2><small id="localState">กำลังเปิดพื้นที่จัดเก็บ…</small></div>
-    <div id="homeActions"><button id="import12" disabled title="เปิดไฟล์งาน .pea.json จากเครื่องอื่น">↑ นำเข้างาน</button><input hidden type="file" accept=".json,application/json" id="file12"><button id="dashOpen">แผนงาน / MJM</button><button id="open8">ข้อมูลแผนที่</button><button id="register6">ส่งออกทะเบียนงาน CSV</button></div><div id="status12" role="status" hidden></div><div id="projectList"></div>
+    <div id="tabs13" role="group" aria-label="เลือกกลุ่มงาน">
+    <button id="mine13" aria-pressed="true">งานของฉัน</button>
+    <button id="team13" aria-pressed="false">งานสาธารณะ <span id="total13">…</span></button>
+    </div>
+    <section id="shared13" hidden>
+      <div class="row5"><input id="query13" type="search" placeholder="ค้นหาชื่องาน เลขงาน หรือหม้อแปลง" aria-label="ค้นหางานสาธารณะ"><button id="reload13">↻ รีเฟรช</button><button id="shareHelp13">วิธีแชร์งาน</button></div>
+      <p id="hint13" role="status"></p><div id="catalog13"></div>
+    </section>
+    <section id="personal13"><div class="mast"><h2>งานในเครื่อง</h2><small id="localState">กำลังเปิดพื้นที่จัดเก็บ…</small></div>
+    <div id="homeActions"><button id="import12" disabled title="เปิดไฟล์งาน .pea.json จากเครื่องอื่น">↑ นำเข้างาน</button><input hidden type="file" accept=".json,application/json" id="file12"><button id="dashOpen">แผนงาน / MJM</button><button id="open8">ข้อมูลแผนที่</button><button id="register6">ส่งออกทะเบียนงาน CSV</button></div><div id="status12" role="status" hidden></div><div id="projectList"></div></section>
     <div id="loadingBase">กำลังเตรียมแผนที่และรายชื่อหม้อแปลง…</div>
   </div>
 </div>
@@ -1117,6 +1155,22 @@ body.dark9 #status12.bad12,body.dark9 #error12{color:#ffacbd}
     <label><span id="formatLabel7">ละติจูด, ลองจิจูด</span><input id="xy7" required autocomplete="off" placeholder="15.12024, 104.72134"></label>
     <small id="coordError7" role="alert"></small><button class="go">ไปยังพิกัด</button>
   </form>
+</dialog>
+<dialog class="panel" id="share13" aria-labelledby="shareHeading13">
+  <div class="mast"><h2 id="shareHeading13">แชร์งานสู่สาธารณะ</h2><button data-close aria-label="ปิด">×</button></div>
+  <strong id="shareTitle13"></strong><div id="shareDetails13"></div>
+  <p>เมื่อยืนยันบน GitHub ทุกคนจะดูและดาวน์โหลดสำเนางานนี้ได้ รวมถึงชื่อผู้ปฏิบัติ พิกัด รูปแนบ และใบประมาณการ ข้อมูลอาจยังอยู่ในประวัติ GitHub แม้ลบไฟล์แล้ว</p>
+  <button id="prepare13">ดาวน์โหลดไฟล์สำหรับแชร์</button>
+  <div id="instructions13" hidden>
+    <b>ยืนยันการแชร์บน GitHub</b>
+    <ol><li>เปิดหน้าอัปโหลดด้วยบัญชีที่เขียนไฟล์ในคลังนี้ได้</li>
+    <li>กด <b>Choose your files</b> เลือกไฟล์ <b id="name13"></b> ที่เพิ่งดาวน์โหลด โดยคงชื่อเดิม</li>
+    <li>กด <b>Commit changes</b> ที่สาขา main แล้วรอเว็บไซต์อัปเดต</li></ol>
+    <a id="upload13" href="https://github.com/Chatchai2499/pea-gis-design/upload/main" target="_blank" rel="noopener noreferrer">เปิดหน้าอัปโหลด GitHub ↗</a>
+    <button id="checkNow13">ตรวจสถานะการแชร์</button>
+    <small>ไม่มีสิทธิ์อัปโหลด? ส่งไฟล์ให้ผู้ดูแลช่วยเผยแพร่ได้</small>
+  </div>
+  <div id="check13" role="status"></div>
 </dialog>
 <dialog class="panel" id="transfer12" aria-labelledby="heading12">
   <h2 id="heading12">ตรวจสอบก่อนนำเข้า</h2>
@@ -3617,7 +3671,7 @@ async function bootProjects(){
       projects.set("legacy",{id:"legacy",no:"งานเดิม",name:"สเก็ตช์ก่อนแยกงาน",tx:"ระบุหม้อแปลง",fc,modified:Date.now()});
     }
   }catch{el("localState").textContent="อ่านงานเดิมไม่ได้ ยังเก็บสำเนาเดิมไว้";}
-  listJobs();el("createProject").disabled=false;el("import12").disabled=false;
+  listJobs();el("createProject").disabled=false;el("import12").disabled=false;refresh13(true);
 }
 function enterJob(item,fresh=false){
   let objects;
@@ -3675,7 +3729,7 @@ function leaveJob(){
   setVal("txSearchInput","");el("txSearchResults").style.display="none";setScope6("all");
   setAdvanced(false);images5.clear();sketchLayer.removeAll();sketchLabelLayer.removeAll();
   document.body.classList.remove("focus");el("fullLabel").textContent="เต็มจอ";if(document.fullscreenElement)document.exitFullscreen();
-  listJobs();hide("home",false);
+  listJobs();hide("home",false);tab13(false);
 }
 function stopGPS(){
   if(watchId!==null)navigator.geolocation.clearWatch(watchId);
@@ -4907,14 +4961,18 @@ function status12(message,error=false){
   const s=el("status12");
   s.textContent=message;s.classList.toggle("bad12",error);s.hidden=!message;
 }
+function package12(item){
+    const {id,deleted,imported12,...project}=item;
+    return new Blob([JSON.stringify({format:"pea-hky-project",version:1,exportedAt:new Date().toISOString(),project})],{type:"application/json"});
+}
+function download12(file,name){
+  const link=document.createElement("a"),url=URL.createObjectURL(file);
+  link.href=url;link.download=name;
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
 function export12(item){
   try{
-    const {id,deleted,imported12,...project}=item;
-    const file=new Blob([JSON.stringify({format:"pea-hky-project",version:1,exportedAt:new Date().toISOString(),project})],{type:"application/json"});
-    const link=document.createElement("a"),url=URL.createObjectURL(file);
-    link.href=url;
-    link.download="PEA_"+[item.no,item.name].map(x=>x.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,40)).join("_")+"_"+Date.now()+".pea.json";
-    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    download12(package12(item),"PEA_"+[item.no,item.name].map(x=>x.replace(/[\\/:*?"<>|\x00-\x1f]/g,"_").slice(0,40)).join("_")+"_"+Date.now()+".pea.json");
     status12("ส่งออก "+item.no+" แล้ว · เปิด “งานของฉัน” ที่ปลายทาง แล้วเลือก “นำเข้างาน” และไฟล์ .pea.json นี้");
   }catch{status12("สร้างไฟล์งานไม่ได้ กรุณาลองอีกครั้ง",true)}
 }
@@ -4955,14 +5013,142 @@ function parse12(text){
   validateDesign12(copy.fc);
   return copy;
 }
-on("import12",()=>{picker12.value="";picker12.click()});
-picker12.onchange=async()=>{
-  const file=picker12.files[0];if(!file||current||writing12)return;
-  el("import12").disabled=true;status12("กำลังตรวจไฟล์งาน…");
+// GitHub Pages builds a public directory from explicitly published snapshots only.
+const site13="https://chatchai2499.github.io/pea-gis-design/";
+const catalog13=el("catalog13"),share13=el("share13");
+let publicRows13=[],sharing13=null,publicImport13=false,loading13=false,started13=false;
+let requested13="",timer13=0,attempts13=0;
+const encode13=new TextEncoder();
+function clip13(x,limit){
+  let out="";
+  for(const char of String(x||"")){
+    if(encode13.encode(out+char).length>limit)return out+"…";
+    out+=char;
+  }
+  return out;
+}
+function name13(p){
+  const fields=[clip13(p.no,20),clip13(p.name,61),clip13(p.tx,14),clip13(p.worker,27)];
+  const code=btoa(String.fromCharCode(...encode13.encode(JSON.stringify(fields)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  if(code.length>216)throw Error("ชื่อไฟล์ยาวเกินไป กรุณาลดความยาวชื่อหรือหมายเลขงาน");
+  return "share-"+Date.now()+"-"+code+".pea.json";
+}
+function row13(file){
+  if(typeof file!=="string")return null;
+  const m=/^share-(\d{13})-([a-zA-Z0-9_-]{1,216})\.pea\.json$/.exec(file);
+  if(!m)return null;
   try{
-    if(!db5)throw Error("กรุณาเปิดการจัดเก็บข้อมูลในเบราว์เซอร์ก่อนนำเข้า");
-    const p=parse12(await file.text());
-    if(current)return;
+    const binary=atob(m[2].replace(/-/g,"+").replace(/_/g,"/"));
+    const fields=JSON.parse(new TextDecoder().decode(Uint8Array.from(binary,c=>c.charCodeAt(0))));
+    if(!Array.isArray(fields)||fields.length!==4||!fields.every(v=>typeof v==="string"))return null;
+    const [no,name,tx,worker]=fields;
+    return {file,stamp:+m[1],no,name,tx,worker};
+  }catch{return null}
+}
+function tab13(shared){
+  el("mine13").setAttribute("aria-pressed",String(!shared));el("team13").setAttribute("aria-pressed",String(shared));
+  hide("personal13",shared);hide("shared13",!shared);
+  if(shared&&!loading13)refresh13();
+}
+on("mine13",()=>{started13=true;tab13(false)});on("team13",()=>{started13=true;tab13(true)});
+on("reload13",()=>refresh13());
+on("shareHelp13",()=>{tab13(false);status12("เลือก “แชร์” ใต้ชื่องานที่ต้องการเผยแพร่ หากยังไม่มีงานในเครื่องนี้ ให้สร้างงานหรือนำเข้าไฟล์ .pea.json ก่อน")});
+el("query13").oninput=render13;
+function render13(){
+  const q=val("query13").toLowerCase();
+  const rows=publicRows13.filter(p=>[p.no,p.name,p.tx,p.worker].join(" ").toLowerCase().includes(q));
+  el("total13").textContent=String(publicRows13.length);
+  catalog13.replaceChildren();
+  if(!rows.length){
+    const msg=control("div",q?"ไม่พบงานที่ค้นหา":"ยังไม่มีงานที่เผยแพร่ · เลือก “แชร์” ใต้ชื่องานของคุณ");
+    msg.className="empty";catalog13.append(msg);return;
+  }
+  for(const p of rows){
+    const b=btn("",()=>open13(p,b));b.className="publicCard13";
+    b.append(control("span",p.no+"  ·  "+p.tx),control("b",p.name),control("small",[p.worker,new Date(p.stamp).toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"})].filter(Boolean).join(" · ")),control("strong","เปิดสำเนางาน  ›"));
+    catalog13.append(b);
+  }
+}
+async function fetch13(file){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+    const r=await fetch(site13+file,{credentials:"omit",cache:"no-store",signal:controller.signal});
+    if(!r.ok)throw Error("ดาวน์โหลดไม่ได้ กรุณารีเฟรชรายการอีกครั้ง");
+    return await r.text();
+  }finally{clearTimeout(timer)}
+}
+async function refresh13(initial=false){
+  if(loading13)return;
+  const hint=el("hint13");loading13=el("reload13").disabled=true;
+  hint.textContent="กำลังอ่านรายการงานสาธารณะ…";
+  try{
+    const files=JSON.parse(await fetch13("shared.json?v="+Date.now()));
+    if(!Array.isArray(files))throw Error();
+    publicRows13=files.map(row13).filter(Boolean).sort((a,b)=>b.stamp-a.stamp);
+    render13();
+    hint.textContent="ทุกคนเปิดได้ · แก้ไขในสำเนาของตัวเอง";
+    const ready=publicRows13.some(p=>p.file===requested13);
+    if(ready){
+      requested13="";clearInterval(timer13);
+      el("check13").textContent="เผยแพร่แล้ว เปิดดูได้ในงานสาธารณะ";
+      status12("เผยแพร่แล้ว · เปิดแท็บงานสาธารณะเพื่อดูรายการ");
+    }
+    if(initial&&!projects.size&&publicRows13.length&&!current&&!started13)tab13(true);
+  }catch{
+    hint.textContent="โหลดรายการไม่ได้ กรุณาตรวจอินเทอร์เน็ตแล้วกดรีเฟรช";
+    if(!publicRows13.length)el("total13").textContent="–";
+  }finally{loading13=el("reload13").disabled=false;started13=true}
+}
+async function open13(p,b){
+  if(current||writing12||transfer12.open)return;
+  b.disabled=true;
+  const hint=el("hint13");hint.textContent="กำลังดาวน์โหลด "+p.no+"…";
+  try{
+    if(!db5)throw Error("เปิดการจัดเก็บในเบราว์เซอร์ก่อนบันทึกสำเนา");
+    const project=parse12(await fetch13(p.file));
+    if(current||transfer12.open||el("shared13").hidden)return;
+    preview12(project,true);
+    hint.textContent="ทุกคนเปิดได้ · แก้ไขในสำเนาของตัวเอง";
+  }catch{hint.textContent="เปิดงานไม่ได้ กรุณาตรวจอินเทอร์เน็ตและพื้นที่เก็บข้อมูล แล้วลองใหม่"}
+  finally{b.disabled=false}
+}
+function choose13(p){
+  sharing13=p;el("shareTitle13").textContent=p.no+" · "+p.name;
+  const photos=p.fc.features.filter(f=>f.properties.kind==="note_photo").length;
+  el("shareDetails13").textContent=[p.worker,p.tx,p.fc.features.length+" ชิ้น",photos+" รูป"].filter(Boolean).join("  ·  ");
+  hide("instructions13");hide("prepare13",false);el("check13").textContent="";
+  share13.showModal();
+}
+on("prepare13",()=>{
+  try{
+    const file=package12(sharing13);
+    if(file.size>25*1024*1024)throw Error("ไฟล์เกิน 25 MiB กรุณาลดจำนวนรูปก่อนแชร์ผ่านหน้า GitHub");
+    const name=name13(sharing13);
+    download12(file,name);
+    clearInterval(timer13);requested13=name;attempts13=0;
+    el("name13").textContent=name.slice(0,20)+"… .pea.json";
+    hide("prepare13");hide("instructions13",false);
+  }catch(e){el("check13").textContent=e.message}
+});
+el("upload13").onclick=()=>{
+  clearInterval(timer13);
+  el("check13").textContent="เมื่อกด Commit changes แล้ว รอ GitHub สร้างหน้าเว็บ จากนั้นกลับมาดูงานสาธารณะ";
+  timer13=setInterval(()=>{
+    if(!requested13||++attempts13>24)return clearInterval(timer13);
+    if(!document.hidden)refresh13();
+  },15000);
+};
+on("checkNow13",async()=>{
+  await refresh13();
+  if(requested13)el("check13").textContent="ยังไม่พบงานนี้ในรายการ หากยืนยันที่ GitHub แล้ว ลองตรวจอีกครั้งในครู่เดียว";
+  else{share13.close();tab13(true)}
+});
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&!current&&started13&&(requested13||!el("shared13").hidden))refresh13();
+});
+
+function preview12(p,shared){
+    publicImport13=shared;
     const same=[...projects.values()].some(q=>q.no===p.no);
     const features=p.fc.features;
     el("title12").textContent=p.name;
@@ -4972,7 +5158,21 @@ picker12.onchange=async()=>{
       (p.paper?.frames.length||0)+" หน้าพิมพ์",p.sl9?"มีข้อมูล SL1":""].filter(Boolean).join("  ·  ");
     el("info12").textContent=(same?"มีหมายเลขงานนี้แล้ว จะแยกเป็นสำเนาโดยเก็บงานเดิมไว้":"ระบบจะเพิ่มเป็นงานใหม่ในเบราว์เซอร์นี้")+" · ไฟล์งานจะไม่ถูกเผยแพร่บน GitHub";
     el("accept12").textContent=same?"นำเข้าเป็นสำเนา":"นำเข้างาน";
+    if(shared){
+      el("info12").textContent=(same?"พบเลขงานเดียวกัน · ":"")+"เปิดเป็นสำเนาในเครื่องนี้ งานสาธารณะและงานเดิมจะไม่เปลี่ยนแปลง";
+      el("accept12").textContent="เก็บสำเนาและเปิด";
+    }
     pending12=p;status12("");el("error12").textContent="";transfer12.showModal();
+}
+on("import12",()=>{picker12.value="";picker12.click()});
+picker12.onchange=async()=>{
+  const file=picker12.files[0];if(!file||current||writing12)return;
+  el("import12").disabled=true;status12("กำลังตรวจไฟล์งาน…");
+  try{
+    if(!db5)throw Error("กรุณาเปิดการจัดเก็บข้อมูลในเบราว์เซอร์ก่อนนำเข้า");
+    const p=parse12(await file.text());
+    if(current)return;
+    preview12(p,false);
   }catch(err){status12(err.message||"ไม่สามารถอ่านไฟล์งานนี้ได้",true)}
   finally{el("import12").disabled=false;picker12.value=""}
 };
@@ -4990,6 +5190,7 @@ on("accept12",async()=>{
       tx.objectStore("jobs").add(item);
     });
     projects.set(item.id,item);listJobs();transfer12.close();
+    if(publicImport13){tab13(false);status12("เก็บสำเนาไว้ในเครื่องแล้ว");enterJob(item);return}
     status12("นำเข้า "+item.no+" แล้ว · เลือกการ์ดงานด้านล่างเพื่อเขียนแบบต่อ");
     el("projectList").querySelector(".open7")?.focus();
   }catch(err){el("error12").textContent=err?.name==="QuotaExceededError"?"พื้นที่เก็บข้อมูลไม่พอ กรุณาเพิ่มพื้นที่ว่างแล้วลองอีกครั้ง":"บันทึกงานไม่ได้ งานเดิมยังอยู่ กรุณาลองอีกครั้ง"}
@@ -5020,7 +5221,9 @@ function card7(item,open){
   save.className="export12";save.title="ดาวน์โหลดไฟล์งาน .pea.json พร้อมรูปและข้อมูลหน้าพิมพ์";
   save.setAttribute("aria-label","ส่งออกงาน "+item.name);
   if(item.imported12){const badge=control("span","นำเข้า · "+new Date(item.imported12).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}));badge.className="badge12";open.prepend(badge)}
-  actions.append(save,edit,del);box.append(open,actions);return box;
+  const share=btn("แชร์",()=>choose13(item));share.className="shareBtn13";
+  share.setAttribute("aria-label","แชร์ "+item.name+" สู่สาธารณะ");
+  actions.append(share,save,edit,del);box.append(open,actions);return box;
 }
 async function saveHome7(item,info){
   const next={...item,...info,modified:Date.now()};
