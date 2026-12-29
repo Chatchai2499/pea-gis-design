@@ -7,8 +7,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>เขียนแบบไฟสาธารณะ GIS กฟส.ห้วยขะยูง (AOJ 0513103)</title>
 
-  <!-- ArcGIS JS API 4.29 CSS -->
-  <link rel="stylesheet" href="https://js.arcgis.com/4.29/esri/themes/light/main.css" />
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#462182">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PEA GIS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="icon" sizes="192x192" href="./icon-192.png">
 
   <style>
     :root{--purple:#582691;--ink:#28213a;--rule:#e3deed;--blue:#008fe8;--shadow:0 3px 14px #27193b18}
@@ -1084,6 +1090,50 @@ body.dark9 #headDialog[data-mode=RM] #placeHead.go{background:#c52334}
 body.dark9 #sl9 #summary9 .headSummary14 span{color:var(--head14);background:var(--soft14)}
 @media(max-width:415px){#headDialog{padding:18px}#mode14 button{font-size:13px}}
 </style>
+<style>
+#splash15,#field15,#lost15,.modal15,#installRow15{font-family:Prompt,sans-serif}
+#splash15[hidden],#field15[hidden],#installRow15 [hidden],#lost15[hidden]{display:none!important}
+#splash15{position:fixed;inset:0;z-index:9999999;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at top right,#723cca,#34186b 80%);color:#fff;font-size:16px}
+#splash15 img,.modal15 img{border-radius:23%;box-shadow:0 6px 18px #180b4524}
+#splash15 b{font-size:29px;margin-top:17px}#splash15 small{margin-top:34px;color:#eee6ff}#splash15 a{margin-top:14px;color:#fff}
+#installRow15{margin:-8px 0 18px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px}
+#installRow15 button{display:inline-flex;align-items:center;gap:7px;border-radius:12px;padding:9px 13px;font-weight:500;color:#5a2aa6;background:#efe9ff;border:1px solid #dacef7;font-size:13px}
+#installRow15 a{color:inherit;text-decoration:underline;text-underline-offset:3px;padding:8px}
+#ready15{margin-right:auto;display:inline-flex;align-items:center;gap:6px}
+#ready15:before{content:"";border-radius:50%;background:#dea446;width:8px;height:8px}
+#ready15.ok:before{background:#16ad76}
+#lost15{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:5000;background:#4c296f;border-radius:14px;color:white;font-size:12px;white-space:nowrap;padding:8px 14px;pointer-events:none}
+#field15,.modal15{color:#29223f!important;background:white!important;font-size:14px;color-scheme:light}
+#field15{position:fixed;inset:0;z-index:999999;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+#field15 *,.modal15 *{box-sizing:border-box;font-family:inherit}
+#field15 .top15,#pick15,#field15 .bottom15>div,.modal15 form>div{display:flex;align-items:center;gap:9px;padding:10px 14px}
+#field15 .top15{background:#462182;color:white}#field15 .top15 img{border-radius:10px}
+#field15 .top15 small,#field15 .bottom15 small{display:block;font-size:12px}
+#field15 button,.modal15 button,#jobs15,.modal15 input,.modal15 textarea{font-size:14px;min-height:43px;border:1px solid #d9d0e9;background:white;color:#492389;border-radius:11px;padding:8px 12px}
+#field15 button,.modal15 button{white-space:nowrap;font-weight:500}
+#field15 button:disabled{opacity:.45}
+#back15{margin-left:auto}
+#field15 button.primary15,.modal15 button.primary15,#field15 button[aria-pressed=true]{background:#642ec3;color:white;border:0}
+#jobs15{flex:1;min-width:0;text-overflow:ellipsis}
+#map15{flex:1;min-height:0;position:relative;background:#fffef0;overflow:hidden;border-block:1px solid #dbd6db}
+#canvas15{display:block;width:100%;height:100%;touch-action:none}
+#cross15{position:absolute;top:50%;left:50%;pointer-events:none;filter:drop-shadow(0 0 2px white)}
+#cross15:after,#cross15:before{content:"";position:absolute;background:#e53b4a;width:26px;height:2px;left:-13px;top:-1px}
+#cross15:after{transform:rotate(90deg)}
+#tools15{position:absolute;right:12px;top:12px;display:grid;gap:5px}
+#tools15 button{font-size:21px;width:47px;padding:0;box-shadow:0 2px 8px #26172c18}
+#tools15 #gps15{font-size:13px}
+#legend15{position:absolute;bottom:9px;left:10px;background:#fffffff0;font-size:11px;padding:4px 10px;border-radius:8px;pointer-events:none}
+#field15 .bottom15{text-align:center;padding-top:9px}#field15 .bottom15>div{justify-content:center}
+#where15{font-size:14px;font-variant-numeric:tabular-nums}#msg15{color:#645a78}
+.modal15{border:none;padding:23px;border-radius:22px;width:min(395px,92vw);max-height:90dvh;overflow:auto;margin:auto}
+.modal15::backdrop{background:#1c123b87}.modal15 h2{font-size:20px;margin:8px 0}.modal15 p{line-height:1.65}
+.modal15 small{display:block;padding:12px;background:#f5f2fc;border-radius:12px;color:#554378}
+.modal15 input,.modal15 textarea{display:block;width:100%;font-size:16px!important;margin:4px 0 10px}
+.modal15 form>div{padding:9px 0 0}.modal15 button{flex:1}#guide15 button{width:100%;margin-top:16px}
+@media(max-width:540px){#installRow15{margin:0 0 14px;gap:4px}#installRow15 button{padding:9px}#installRow15 a{padding:8px 4px}}
+@media(display-mode:standalone){#home{padding-bottom:calc(22px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body>
 <div id="home">
@@ -1106,6 +1156,11 @@ body.dark9 #sl9 #summary9 .headSummary14 span{color:var(--head14);background:var
       <div>พื้นที่ทำงาน &nbsp; / &nbsp; GIS 0513103</div><h1>ออกแบบบนแผนที่</h1>
       <button id="createProject" disabled>＋ &nbsp; สร้างงานใหม่</button> <button id="browse7">ดูแผนที่ ↗</button>
     </div>
+    <div id="installRow15">
+ <span id="ready15" role="status">เตรียมข้อมูลออฟไลน์…</span>
+ <a href="?offline=1" id="try15" hidden>เปิดออฟไลน์</a>
+ <button id="install15"><svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>ติดตั้งแอป</button>
+</div>
     <div id="tabs13" role="group" aria-label="เลือกกลุ่มงาน">
     <button id="mine13" aria-pressed="true">งานของฉัน</button>
     <button id="team13" aria-pressed="false">งานสาธารณะ <span id="total13">…</span></button>
@@ -1494,8 +1549,41 @@ body.dark9 #sl9 #summary9 .headSummary14 span{color:var(--head14);background:var
   <footer><span id="loadStatus" class="status-pill" role="status">กำลังเตรียมข้อมูล</span><span id="coordBar">WGS 84</span></footer>
 
   <!-- ArcGIS JS API 4.29 -->
-  <script src="https://js.arcgis.com/4.29/"></script>
+<div id="splash15"><img src="./icon-192.png" width="88" height="88" alt=""><b>PEA GIS</b><span>แผนผังไฟสาธารณะ · ห้วยขะยูง</span><small id="loading15">กำลังเปิดพื้นที่ทำงาน…</small><a href="?offline=1" id="skip15" hidden>เปิดแผนที่ออฟไลน์</a></div>
+<dialog id="guide15" class="modal15" aria-labelledby="intro15">
+  <img width="56" height="56" src="./apple-touch-icon.png" alt="">
+  <h2 id="intro15">ติดตั้ง PEA GIS</h2>
+  <p id="ios15"><b>iPhone และ iPad</b><br>เปิดเว็บนี้ใน Safari แตะปุ่มแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” เปิด “เปิดเป็นแอปหน้าเว็บ” หากมีตัวเลือกนี้ แล้วแตะ “เพิ่ม”</p>
+  <p id="chrome15"><b>Android และคอมพิวเตอร์</b><br>เปิดเมนู ⋮ ใน Chrome หรือ Edge แล้วเลือกติดตั้งแอป หรือเพิ่มลงในหน้าจอหลัก</p>
+  <p>เปิดจากไอคอนครั้งแรกขณะออนไลน์ รอขึ้น “พร้อมใช้ออฟไลน์” จึงออกภาคสนามได้</p>
+  <small>งานเก็บแยกตามอุปกรณ์และเบราว์เซอร์ ถ้างานเดิมไม่ปรากฏ ให้ส่งออกไฟล์ .pea.json จากเครื่องเดิมแล้วนำเข้าในแอป</small>
+  <form method="dialog"><button class="primary15">เข้าใจแล้ว</button></form>
+</dialog>
+<div id="lost15" role="status" hidden>ขาดการเชื่อมต่อ · บันทึกงานในเครื่องก่อนปิด</div>
+<div id="field15" hidden>
+ <div class="top15"><img width="36" height="36" alt="" src="./icon-192.png"><div><strong>PEA GIS</strong><small>แผนที่ออฟไลน์</small></div><button id="back15">กลับออนไลน์</button></div>
+ <div id="pick15"><select aria-label="เลือกงานในเครื่อง" id="jobs15"><option value="">ดูแผนที่ฐาน</option></select><button id="add15" disabled>＋ งานใหม่</button></div>
+ <div id="map15">
+  <canvas id="canvas15" aria-label="แผนที่อุปกรณ์ไฟฟ้า ลากเพื่อเลื่อน บีบเพื่อซูม"></canvas>
+  <div id="cross15"></div>
+  <div id="tools15"><button id="plus15" aria-label="ซูมเข้า">+</button><button id="minus15" aria-label="ซูมออก">−</button><button id="gps15" aria-pressed="false">GPS</button></div>
+  <div id="legend15"><span style="color:#6235a7">▽ หม้อแปลง</span>　□ เสา　<span style="color:#99610d">● โคม</span></div>
+ </div>
+ <div class="bottom15"><output id="where15"></output><small id="msg15" role="status">กำลังเปิดข้อมูลในเครื่อง…</small>
+ <div><button id="export15" disabled>ส่งออกงาน</button><button class="primary15" id="note15" disabled>＋ จดที่จุดกึ่งกลาง</button></div></div>
+ <dialog class="modal15" id="new15"><form id="form15">
+ <h2>สร้างงานในเครื่อง</h2>
+ <label>หมายเลขงาน<input required maxlength="60" name="no"></label>
+ <label>ชื่องาน<input required maxlength="120" name="name"></label>
+ <label>หม้อแปลง<input required maxlength="60" placeholder="หมายเลข PEA" name="tx"></label>
+ <label>ผู้ปฏิบัติ<input required maxlength="80" name="worker"></label>
+ <div><button type="button" onclick="this.closest('dialog').close()">ยกเลิก</button><button class="primary15">สร้างงาน</button></div></form></dialog>
+ <dialog class="modal15" id="memo15"><form id="save15"><h2>บันทึกภาคสนาม</h2><p id="target15"></p>
+ <textarea aria-label="ข้อความบันทึก" id="words15" autofocus required rows="4" maxlength="500" placeholder="ระบุสิ่งที่พบในจุดนี้"></textarea>
+ <div><button type="button" onclick="this.closest('dialog').close()">ยกเลิก</button><button class="primary15">บันทึก</button></div></form></dialog>
+</div>
   <script>
+    function startGIS15(){
     require([
       "esri/Map",
       "esri/Basemap",
@@ -3709,7 +3797,7 @@ async function bootProjects(){
       projects.set("legacy",{id:"legacy",no:"งานเดิม",name:"สเก็ตช์ก่อนแยกงาน",tx:"ระบุหม้อแปลง",fc,modified:Date.now()});
     }
   }catch{el("localState").textContent="อ่านงานเดิมไม่ได้ ยังเก็บสำเนาเดิมไว้";}
-  listJobs();el("createProject").disabled=false;el("import12").disabled=false;refresh13(true);
+  listJobs();el("createProject").disabled=false;el("import12").disabled=false;refresh13(true);window.dispatchEvent(new Event("gisReady15"));
 }
 function enterJob(item,fresh=false){
   let objects;
@@ -6375,6 +6463,262 @@ on("export9",async()=>{
         if (Object.keys(urls).length > 0) buildLayersFromUrls(urls);
       });
     });
+    }
+  </script>
+  <script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id+'15');
+const direct=new URLSearchParams(location.search).get('offline')==='1';
+const online=()=>navigator.onLine!==false;
+const standalone=matchMedia('(display-mode: standalone)').matches;
+let offer,started=false;
+$('install').hidden=standalone||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e});
+addEventListener('appinstalled',()=>{$('install').hidden=true;offer=null});
+$('install').onclick=async()=>{
+  if(offer){
+    const event=offer;offer=null;
+    try{await event.prompt();if((await event.userChoice).outcome==='accepted')$('install').hidden=true;return}catch{}
+  }
+  const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+  $('chrome').hidden=apple;
+  $('ios').hidden=!apple;
+  $('guide').showModal();
+};
+const offlineOK='DecompressionStream' in window;
+async function setup(){
+  try{
+    if(!offlineOK||!navigator.serviceWorker)throw Error();
+    const r=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    await Promise.race([navigator.serviceWorker.ready,new Promise((_,fail)=>setTimeout(fail,30000))]);
+    const stored=await caches.match(r.scope);
+    if(!stored)throw Error();
+    $('ready').textContent='พร้อมใช้ออฟไลน์';$('ready').className='ok';
+    $('try').hidden=false;
+  }catch{$('ready').textContent='ยังไม่พร้อมออฟไลน์ · เปิดใหม่เมื่อมีเน็ต'}
+}
+setup();
+function field(){
+  if(started)return;
+  started=true;
+  $('field').hidden=false;$('splash').hidden=true;
+  document.getElementById('home').style.display='none';
+  offlineMap().catch(e=>{console.warn(e);$('msg').textContent='เปิดแผนที่ไม่ได้ กรุณาเปิดออนไลน์ด้วยเบราว์เซอร์รุ่นใหม่'});
+}
+function connect(){
+  if(direct||!online()){field();return}
+  const link=document.createElement('link');
+  link.rel='stylesheet';link.href='https://js.arcgis.com/4.29/esri/themes/light/main.css';
+  document.head.insertBefore(link,document.head.querySelector('style'));
+  const sdk=document.createElement('script');
+  sdk.src='https://js.arcgis.com/4.29/';
+  sdk.onerror=field;
+  sdk.onload=()=>{
+    if(started)return;
+    if(typeof window.require!=='function')return field();
+    try{startGIS15()}catch(e){console.warn(e);field()}
+  };
+  addEventListener('gisReady15',()=>{
+    if(started)return;
+    started=true;$('splash').hidden=true;
+    const update=()=>{$('lost').hidden=online()};
+    update();addEventListener('online',update);addEventListener('offline',update);
+  },{once:true});
+  setTimeout(()=>{if(!started){$('skip').hidden=false;$('loading').textContent='กำลังเชื่อมต่อแผนที่ออนไลน์…'}},3800);
+  setTimeout(()=>{if(!started)location.replace('?offline=1')},30000);
+  addEventListener('offline',()=>{if(!started)location.replace('?offline=1')});
+  document.body.appendChild(sdk);
+}
+connect();
+
+async function offlineMap(){
+ const pick=$('jobs'),canvas=$('canvas'),ctx=canvas.getContext('2d'),jobs=new Map();
+ const say=s=>$('msg').textContent=s;
+ let db,job,locationFix,watch=null,center=[104.735,15.126],mpp=55,w,h,queued=false;
+ $('back').onclick=()=>online()?location.replace('./'):say('ยังไม่มีอินเทอร์เน็ต ลองอีกครั้งเมื่อเชื่อมต่อแล้ว');
+ const state=()=>{$('back').textContent=online()?'กลับออนไลน์':'ลองเชื่อมต่อ'};
+ state();addEventListener('online',state);addEventListener('offline',state);
+ if(!offlineOK)throw Error('gzip');
+ const packed=JSON.parse(document.getElementById('payload8').textContent),layers={};
+ await Promise.all(['aoj','lv','pole','light','tx'].map(async key=>{
+   const bytes=Uint8Array.from(atob(packed[key]),s=>s.charCodeAt(0));
+   const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+   layers[key]=(await new Response(stream).json()).features;
+ }));
+ function display(){
+   if(!queued){queued=true;requestAnimationFrame(draw)}
+ }
+ function xy(p){return [w/2+(p[0]-center[0])*107500/mpp,h/2+(center[1]-p[1])*110650/mpp]}
+ function path(ps,color,width,dash=[]){
+    ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();
+    for(const p of ps)ctx.lineTo(...xy(p));
+    ctx.stroke();ctx.setLineDash([]);
+ }
+ function dot(x,y,r,color){
+    ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.3;ctx.stroke();
+ }
+ function text(s,x,y,c,size=12){
+   ctx.font='500 '+size+'px Prompt,sans-serif';
+   ctx.fillStyle=c;ctx.strokeStyle='#fff';ctx.lineWidth=3;
+   ctx.strokeText(s,x,y);ctx.fillText(s,x,y);
+ }
+ function draw(){
+   queued=false;
+   const d=Math.min(devicePixelRatio||1,2);
+   w=canvas.clientWidth;h=canvas.clientHeight;
+   canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);
+   ctx.scale(d,d);
+   const visible=(x,y)=>x>=-15&&x<w+15&&y>=-15&&y<h+15;
+   for(const f of layers.aoj)for(const ring of f.geometry.coordinates)path(ring,'#8e76be',1.4,[5,4]);
+   if(mpp<25)for(const f of layers.lv){
+     const ps=f.geometry.coordinates;
+     if(!ps.some(p=>Math.abs(p[0]-center[0])*107500<w/2*mpp+250&&Math.abs(p[1]-center[1])*110650<h/2*mpp+250))continue;
+     const aw=/^1-25AW$/i.test(String(f.properties.LABELTEXT).replace(/\s/g,''));
+     path(ps,aw?'#ed7e17':'#65b72c',mpp<2?1.6:1,mpp>4?[]:aw?[3,3]:[8,3]);
+   }
+   for(const k of ['pole','light','tx']){
+     if(mpp>4&&k!=='tx')continue;
+     for(const f of layers[k]){
+       const [x,y]=xy(f.geometry.coordinates);
+       if(!visible(x,y))continue;
+       if(k==='pole'){
+         const r=mpp<1?5:2;ctx.lineWidth=1;ctx.fillStyle='white';ctx.strokeStyle='#392f46';
+         ctx.fillRect(x-r,y-r,2*r,2*r);ctx.strokeRect(x-r,y-r,2*r,2*r);
+       }else if(k==='light')dot(x+3,y-4,3.5,'#d48903');
+       else{
+         const r=mpp<10?8:5;
+         ctx.beginPath();ctx.moveTo(x-r,y-r*.7);ctx.lineTo(x+r,y-r*.7);ctx.lineTo(x,y+r);ctx.closePath();
+         ctx.fillStyle='#692db8';ctx.fill();
+         if(mpp<9)text(f.properties.FACILITYID,x+10,y+17,'#52259c');
+       }
+     }
+   }
+   for(const f of job?.fc.features||[]){
+     const g=f.geometry,a=f.properties,k=a.kind,p=g.coordinates;
+     const color=k==='new_head'&&(a.headMode==='RM'||/RM$/i.test(a.text))?'#df202d':k.startsWith('note_')?a.color||'#7035a6':'#0085ea';
+     if(g.type!=='Point'){path(g.type==='Polygon'?p[0]:p,color,2.6,k==='new_line'?[6,4]:[]);continue}
+     const [x,y]=xy(p);dot(x,y,4,color);
+     if(mpp<5){
+       const title=a.text||({note_photo:'ภาพ',new_tx:'หม้อแปลง',new_light:'โคม',new_pole:'เสา',new_la:'ล่อฟ้า',new_cut:'ตัดสาย'})[k]||'';
+       title.split('\n').forEach((s,i)=>text(s,x+9,y-17+i*18,color,14));
+     }
+   }
+   if(locationFix)dot(...xy(locationFix),7,'#155af7');
+   $('where').textContent=center[1].toFixed(6)+', '+center[0].toFixed(6)+'  ·  '+(mpp*100).toFixed(0)+' ม./100 px';
+ }
+ const clamp=n=>Math.max(.04,Math.min(150,n));
+ function zoom(factor){mpp=clamp(mpp*factor);display()}
+ $('plus').onclick=()=>zoom(.5);$('minus').onclick=()=>zoom(2);
+ canvas.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.75:1.3333)};
+ const points=new Map();
+ const distance=()=>{const [a,b]=[...points.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY])};
+ canvas.onpointermove=e=>{
+   const p=points.get(e.pointerId);if(!p)return;
+   const old=points.size===2?distance():0;
+   points.set(e.pointerId,[e.clientX,e.clientY]);
+   if(old)zoom(old/distance());
+   else if(points.size===1){
+     center=[Math.max(-180,Math.min(180,center[0]-(e.clientX-p[0])*mpp/107500)),Math.max(-85,Math.min(85,center[1]+(e.clientY-p[1])*mpp/110650))];display();
+   }
+ };
+ canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>points.delete(e.pointerId);
+ new ResizeObserver(display).observe(canvas);display();
+ function stop(){
+   if(watch!==null)navigator.geolocation.clearWatch(watch);
+   watch=null;locationFix=null;$('gps').setAttribute('aria-pressed','false');display();
+ }
+ addEventListener('pagehide',stop);
+ $('gps').onclick=()=>{
+   if(watch!==null)return stop();
+   if(!navigator.geolocation)return say('อุปกรณ์ไม่รองรับ GPS');
+   $('gps').setAttribute('aria-pressed','true');say('กำลังหาพิกัด…');
+   watch=navigator.geolocation.watchPosition(p=>{
+     const first=!locationFix;locationFix=[p.coords.longitude,p.coords.latitude];
+     if(first){center=locationFix.slice();mpp=.65}
+     say('จุดน้ำเงินคือตำแหน่งคุณ · คลาดเคลื่อนประมาณ '+Math.round(p.coords.accuracy)+' ม.');display();
+   },()=>{stop();say('ไม่พบพิกัด ตรวจสอบสิทธิ์ GPS')},{enableHighAccuracy:true,timeout:20000});
+ };
+ function addOption(p){jobs.set(p.id,p);pick.add(new Option(p.no+' · '+p.name,p.id))}
+ function choose(){
+   job=jobs.get(pick.value);
+   $('note').disabled=$('export').disabled=!job;
+   if(job){
+     const tx=layers.tx.find(f=>f.properties.FACILITYID.replace(/\D/g,'')===String(job.tx).replace(/\D/g,''));
+     const pt=job.fc.features.find(f=>f.geometry.type==='Point');
+     const pos=job.center||pt?.geometry.coordinates||tx?.geometry.coordinates;
+     if(pos){center=pos.slice(0,2);mpp=clamp(job.scale*.00026458||.5)}
+     say('แสดงแบบย่อ · เลื่อนเป้าสีแดงไปยังจุดที่ต้องการจด');
+   }else say('เลือกหรือสร้างงานเพื่อจดบันทึก · ไม่มีแผนที่ถนน');
+   display();
+ }
+ pick.onchange=choose;
+ try{
+   const rows=await new Promise((ok,fail)=>{
+     const r=indexedDB.open('gisdesign.pea-hky-field',1);
+     r.onupgradeneeded=()=>r.result.createObjectStore('jobs',{keyPath:'id'});
+     r.onerror=r.onblocked=fail;r.onsuccess=()=>{
+       db=r.result;db.onversionchange=()=>db.close();
+       const get=db.transaction('jobs').objectStore('jobs').getAll();
+       get.onsuccess=()=>ok(get.result);get.onerror=fail;
+     }
+   });
+   rows.filter(p=>!p.deleted&&p.fc?.features).sort((a,b)=>b.modified-a.modified).forEach(addOption);
+   $('add').disabled=false;choose();
+ }catch{say('เปิดพื้นที่เก็บงานไม่ได้ · ดูแผนที่ได้อย่างเดียว');return}
+ // Read and append within the same transaction. Never replace a stale copy of a drawing.
+ function write(item,feature){
+   return new Promise((ok,fail)=>{
+     const tx=db.transaction('jobs','readwrite'),store=tx.objectStore('jobs');
+     let saved=item;
+     tx.oncomplete=()=>ok(saved);tx.onabort=()=>fail(Error('เขียนข้อมูลไม่ได้'));
+     if(!feature){store.add(item);return}
+     const get=store.get(item.id);
+     get.onsuccess=()=>{
+       saved=get.result;
+       if(!saved||saved.deleted){tx.abort();return}
+       saved.fc.features.push(feature);
+       saved.modified=Date.now();saved.center=feature.geometry.coordinates;saved.scale=Math.min(6500,Math.round(mpp/.00026458));
+       store.put(saved);
+     };
+   });
+ }
+ $('add').onclick=()=>$('new').showModal();
+ $('form').onsubmit=async e=>{
+   e.preventDefault();const form=e.target;
+   const data=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim()]));
+   if(Object.values(data).some(v=>!v))return alert('กรอกข้อมูลให้ครบ');
+   const now=new Date();
+   const p={...data,id:Date.now()+'-'+Math.random(),created:new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,16),modified:+now,drawing:'',fc:{type:'FeatureCollection',features:[]}};
+   e.submitter.disabled=true;
+   try{await write(p);addOption(p);pick.value=p.id;choose();$('new').close();form.reset()}
+   catch{alert('สร้างงานไม่สำเร็จ ตรวจสอบพื้นที่จัดเก็บ')}
+   finally{e.submitter.disabled=false}
+ };
+ let target;
+ $('note').onclick=()=>{
+   target=center.slice();$('target').textContent=job.name+' · '+target[1].toFixed(6)+', '+target[0].toFixed(6);
+   $('memo').showModal();
+ };
+ $('save').onsubmit=async e=>{
+   e.preventDefault();const text=$('words').value.trim();if(!text)return;
+   const feature={type:'Feature',geometry:{type:'Point',coordinates:target},properties:{kind:'note_text',text,color:'#742aaa',family:'Prompt',size:16,unit:.285,align:'center'}};
+   e.submitter.disabled=true;
+   try{
+     job=await write(job,feature);jobs.set(job.id,job);$('words').value='';$('memo').close();
+     center=target;mpp=Math.min(mpp,1.5);display();say('บันทึกในเครื่องแล้ว · '+job.name);
+   }catch{alert('บันทึกไม่สำเร็จ ตรวจสอบพื้นที่จัดเก็บและงานเดิม')}
+   finally{e.submitter.disabled=false}
+ };
+ $('export').onclick=()=>{
+   const {id,deleted,imported12,...project}=job;
+   const blob=new Blob([JSON.stringify({format:'pea-hky-project',version:1,exportedAt:new Date().toISOString(),project})],{type:'application/json'});
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='PEA-'+job.no+'.pea.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ };
+}
+})();
   </script>
 </body>
 </html>
