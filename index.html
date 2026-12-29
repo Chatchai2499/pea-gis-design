@@ -1052,6 +1052,38 @@ body.dark9 #status12.bad12,body.dark9 #error12{color:#ffacbd}
 #share13 [hidden],#home [hidden]{display:none!important}
 @media(max-width:540px){#tabs13{width:100%}#tabs13 button{flex:auto;padding:9px 5px;font-size:14px}#home #projectList .card7>div button{padding:9px 8px;font-size:12px}#shared13 input{flex-basis:100%}#share13{padding:16px}}
 </style>
+<style>
+#headDialog{width:min(418px,94vw)}
+#headDialog[data-mode=IN],.headSummary14.IN{--head14:#0766c4;--soft14:#ebf5ff}
+#headDialog[data-mode=RM],.headSummary14.RM{--head14:#c52334;--soft14:#fff1f2}
+body.dark9 #headDialog[data-mode=IN],body.dark9 .headSummary14.IN{--head14:#80c7ff;--soft14:#1c314f}
+body.dark9 #headDialog[data-mode=RM],body.dark9 .headSummary14.RM{--head14:#ff9ca5;--soft14:#452636}
+#mode14{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 15px}
+#mode14 button{border:1px solid var(--rule);border-radius:11px;padding:11px 2px;font-size:14px;font-weight:600}
+#mode14 button:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#0083f6}
+#mode14 #modeRM14:before{background:#e73241}
+#headDialog #mode14 button[aria-pressed=true]{color:var(--head14);border-color:var(--head14);background:var(--soft14);box-shadow:inset 0 0 0 .5px}
+#headDialog #headType{font-size:16px;font-weight:500;color:var(--head14)}
+#headDialog #headType:focus{outline:2px solid var(--head14);border-color:transparent}
+#headDialog #headType option{color:inherit}
+#headDialog #sampleBox14{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 16px;padding:11px 12px;border-radius:10px;background:var(--soft14);color:var(--head14);overflow-wrap:anywhere}
+#headDialog #sample14{font-size:16px;font-weight:600;font-style:italic}
+#headDialog #hint14{color:inherit;font-size:12px}
+#headDialog #placeHead{background:#076bce;color:white}
+#headDialog[data-mode=RM] #placeHead{background:#c52334}
+#headDialog #placeHead:hover{filter:brightness(.93)}
+#summary9 .headSummary14{margin:7px 0}
+#summary9 .headSummary14 b{font-size:13px;color:var(--head14);margin-right:9px}
+#summary9 .headSummary14 span{color:var(--head14);background:var(--soft14)}
+#sl9 .slItem9 input[data-field=remove]:not(:placeholder-shown){background:#fff1f2;color:#bc1426;font-weight:600}
+#sl9 .slItem9 input[data-field=qty]:not(:placeholder-shown){background:#ebf5ff;color:#0766c4;font-weight:600}
+body.dark9 #sl9 .slItem9 input[data-field=remove]:not(:placeholder-shown){background:#452636;color:#ff9ca5}
+body.dark9 #sl9 .slItem9 input[data-field=qty]:not(:placeholder-shown){background:#1c314f;color:#80c7ff}
+body.dark9 #headDialog #placeHead.go{background:#076bce;color:#fff}
+body.dark9 #headDialog[data-mode=RM] #placeHead.go{background:#c52334}
+body.dark9 #sl9 #summary9 .headSummary14 span{color:var(--head14);background:var(--soft14)}
+@media(max-width:415px){#headDialog{padding:18px}#mode14 button{font-size:13px}}
+</style>
 </head>
 <body>
 <div id="home">
@@ -1201,7 +1233,12 @@ body.dark9 #status12.bad12,body.dark9 #error12{color:#ffacbd}
   <button class="go" id="enterProject">เพิ่มและเปิดแผนที่</button>
 </form></dialog>
 <dialog id="headDialog" class="panel"><div class="mast"><h2>อุปกรณ์หัวเสา</h2><button data-close>×</button></div>
-<label>เลือกข้อความบนเสา<select id="headType"></select></label>
+<div id="mode14" role="group" aria-label="ประเภทงานหัวเสา">
+<button type="button" id="modeIN14" aria-pressed="true">ติดตั้งใหม่ IN</button>
+<button type="button" id="modeRM14" aria-pressed="false">รื้อถอน RM</button>
+</div>
+<label>เลือกรหัสหัวเสา<select id="headType"></select></label>
+<div id="sampleBox14" aria-live="polite"><span id="sample14"></span><small id="hint14"></small></div>
 <div class="row5"><input id="headNew" placeholder="ชื่ออุปกรณ์เพิ่มเติม" maxlength="50"><button id="addHead">＋ เพิ่ม</button></div>
 <button class="go" id="placeHead">วางที่เสาต้นนี้</button></dialog>
 <dialog id="textDialog" class="panel"><div class="mast"><h2>ข้อความ</h2><button data-close>×</button></div>
@@ -2134,7 +2171,7 @@ body.dark9 #status12.bad12,body.dark9 #error12{color:#ffacbd}
             const coords=ft.geometry.coordinates;
             const kind=ft.properties?.kind || (ft.geometry.type==="LineString"?"new_line":null);
             if(!Object.hasOwn(tools,kind)) throw Error("ชนิดสเก็ตช์ไม่รองรับ");
-            const a={...ft.properties,kind}; if(kind==="note_text"&&!a.unit)a.unit=.285;
+            const a={...ft.properties,kind}; if(kind==="new_head")clean14(a); if(kind==="note_text"&&!a.unit)a.unit=.285;
             const spatialReference={wkid:4326};
             let geo;
             if(ft.geometry.type==="LineString") geo=new Polyline({paths:[coords],spatialReference});
@@ -2707,7 +2744,7 @@ function paintLabels11(c){
             if(sketchLayer.graphics.length) refreshSketchLabelsAndSummary();
             syncLabels();
             setScope6(current?.scope||"all");
-            statusEl.textContent = viewing7?"โหมดดูแผนที่ · ไม่มีการบันทึกภาพวาด":"พร้อมสำรวจ · อุปกรณ์ไฟฟ้าใหม่เป็นสีฟ้า";
+            statusEl.textContent = viewing7?"โหมดดูแผนที่ · ไม่มีการบันทึกภาพวาด":"พร้อมสำรวจ · ติดตั้งใหม่สีฟ้า · หัวเสารื้อถอนสีแดง";
             statusEl.className = "status-pill status-ok";
             if (layers.aoj) {
               layers.aoj.when(() => {
@@ -3476,6 +3513,7 @@ function paintLabels11(c){
             if(k==="new_head"&&a.pole&&!valid(a.pole))throw Error("พิกัดเสาไม่ถูกต้อง");
             if(["unit","factor","angle","size","w","h"].some(key=>key in a&&!Number.isFinite(a[key])))throw Error("ขนาดหรือมุมไม่ถูกต้อง");
             if(k==="new_head" && (typeof a.text!=="string"||!Number.isFinite(a.size)))throw Error("หัวเสาไม่ถูกต้อง");
+            if(k==="new_head")clean14(a);
             if(k==="new_section" && !Number.isInteger(a.num))throw Error("เลขเซ็กชันไม่ถูกต้อง");
             if(isNote(k) && k!=="note_photo" && !/^#[0-9a-f]{6}$/i.test(a.color))throw Error("ข้อมูลสีไม่ถูกต้อง");
             if(k==="note_text" && (typeof a.text!=="string"||a.text.length>500||!Number.isFinite(a.size)||a.size<1||a.size>144))throw Error("ข้อมูลข้อความไม่ถูกต้อง");
@@ -3540,7 +3578,7 @@ function paintLabels11(c){
             if(!projected)throw Error("แปลงพิกัดไม่ได้");
             const layer=({new_line:"WIRE",new_pole:"POLE",new_tx:"TRANSFORMER",new_light:"LIGHT",new_cut:"CUT",new_circle:"ELECTRIC",note_text:"NOTES",note_dim:"DIM"})[k]||"MARKUP";
             const pen=k==="new_line"?"SHORT":({dash:"DASHED","short-dash":"SHORT",dot:"DOTTED","dash-dot":"DASHDOT"})[a.pattern]||"CONTINUOUS";
-            const color=parseInt((isNote(k)?a.color:BLUE).slice(1),16);
+            const color=parseInt((k==="new_head"&&mode14(a)==="RM"?"#df202d":isNote(k)?a.color:BLUE).slice(1),16);
             const poly=(ps,closed=false)=>{
               write(0,"LWPOLYLINE",5,handle(),100,"AcDbEntity",8,layer,420,color,6,pen,100,"AcDbPolyline",90,ps.length,70,closed?1:0);
               for(const p of ps)write(...xy(p));
@@ -3725,7 +3763,7 @@ function leaveJob(){
   if(!viewing7&&saveError&&!confirm("บันทึกถาวรไม่ได้ ต้องการกลับไปหน้างานหรือไม่?"))return;
   resetStudio();stopGPS();saveProject();drawingReady=false;current=null;inspect7="";viewing7=false;
   document.body.classList.remove("view7");el("jobsHome").textContent="‹ งาน";
-  if(el("loadStatus").classList.contains("status-ok"))el("loadStatus").textContent="พร้อมสำรวจ · อุปกรณ์ไฟฟ้าใหม่เป็นสีฟ้า";
+  if(el("loadStatus").classList.contains("status-ok"))el("loadStatus").textContent="พร้อมสำรวจ · ติดตั้งใหม่สีฟ้า · หัวเสารื้อถอนสีแดง";
   setVal("txSearchInput","");el("txSearchResults").style.display="none";setScope6("all");
   setAdvanced(false);images5.clear();sketchLayer.removeAll();sketchLabelLayer.removeAll();
   document.body.classList.remove("focus");el("fullLabel").textContent="เต็มจอ";if(document.fullscreenElement)document.exitFullscreen();
@@ -3793,7 +3831,7 @@ function pointSize(a,c){
   return [26,26];
 }
 function pointSymbol5(c,a,p,f,printing){
-  const k=a.kind,color=isNote(k)?a.color:inkBlue;
+  const k=a.kind,color=k==="new_head"&&mode14(a)==="RM"?"#df202d":isNote(k)?a.color:inkBlue;
   c.save();c.translate(...p);c.rotate((a.angle||0)*rad);c.scale(f,f);
   c.lineWidth=1.5;c.strokeStyle=color;c.fillStyle=color;
   if(k==="note_text"||k==="new_head"){
@@ -3838,7 +3876,7 @@ function pointSymbol5(c,a,p,f,printing){
 const pointDecor=k=>["note_text","new_head","note_photo","note_box"].includes(k);
 const itemFactor=(a,r,u)=>pointDecor(a.kind)?worldScale(a,r):u*(a.factor||1);
 function paintGraphic(c,g,project,r,u,printing=false){
-  const a=g.attributes,k=a.kind,color=isNote(k)?a.color:inkBlue;
+  const a=g.attributes,k=a.kind,color=k==="new_head"&&mode14(a)==="RM"?"#df202d":isNote(k)?a.color:inkBlue;
   const ps=coordsOf(g).map(project);
   if(ps.length===1){pointSymbol5(c,a,ps[0],itemFactor(a,r,u),printing);return;}
   c.save();
@@ -4036,18 +4074,64 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden&&current&&!
 
 
 
-const heads=[8,9,12].flatMap(h=>["R1","R1DE","R1DDE"].map(k=>k+"["+h+"]"));
-try{for(const n of JSON.parse(localStorage.getItem("gisdesign.pea-hky-heads")||"[]"))if(!heads.includes(n))heads.push(n)}catch{}
-heads.forEach(n=>el("headType").add(new Option(n,n)));
-let headTarget,textTarget,drag5;
+// Work type is part of each pole head, independent of display color and material code.
+const headSets14={IN:[],RM:[]},custom14={IN:[],RM:[]},storage14="gisdesign.pea-hky-heads";
+const norm14=s=>String(s??"").normalize("NFKC").replace(/\s+/g,"").toUpperCase();
+const base14=s=>String(s??"").trim().replace(/(?:\]|\s)(?:IN|RM)$/i,x=>x[0].trim()).trim();
+function mode14(a){
+  if(a.headMode==="IN"||a.headMode==="RM")return a.headMode;
+  return /(?:\]|\s)RM$/i.test(String(a.text||"").trim())?"RM":"IN";
+}
+function label14(name,mode){
+  const base=base14(name);
+  return base+(base.endsWith("]")?"":" ")+mode;
+}
+function head14(name,mode){
+  return {text:label14(name,mode),headMode:mode,color:mode==="RM"?"#df202d":inkBlue,family:"Prompt"};
+}
+function clean14(a){Object.assign(a,head14(a.text,mode14(a)))}
+let headTarget,textTarget,drag5,selected14="IN";
+function append14(list,value){
+  if(value&&!list.some(x=>norm14(x)===norm14(value)))list.push(value);
+}
+for(const m of ["IN","RM"])try{
+  const list=JSON.parse(localStorage.getItem(storage14+(m==="RM"?".rm":""))||"[]");
+  if(Array.isArray(list))for(const s of list)if(typeof s==="string"&&base14(s))append14(custom14[m],label14(s,m));
+}catch{}
+function chooseMode14(mode,value="",keep=false){
+  const select=el("headType"),previous=value||select.value;
+  selected14=mode;
+  el("headDialog").dataset.mode=mode;
+  for(const m of ["IN","RM"])el("mode"+m+"14").setAttribute("aria-pressed",String(mode===m));
+  const names=[...headSets14[mode]];
+  for(const s of custom14[mode])append14(names,s);
+  const target=label14(previous,mode);
+  if(keep&&previous)append14(names,target);
+  select.replaceChildren(...names.map(s=>new Option(s,s)));
+  select.value=names.find(s=>norm14(s)===norm14(target))||names[0]||"";
+  el("placeHead").disabled=!select.value;
+  el("headNew").placeholder="เพิ่มชื่อหัวเสา "+mode;
+  preview14();
+}
+function preview14(){
+  const name=val("headType");
+  const known=headSets14[selected14].some(x=>norm14(x)===norm14(name));
+  el("sample14").textContent=name||"ยังไม่มีตัวเลือก";
+  el("hint14").textContent=!name?"เพิ่มชื่อหัวเสาหรืออัปเดตชีต":!known?"ไม่มีรหัสตรงในชีต · ไม่ลง SL1 อัตโนมัติ":
+    selected14==="RM"?"นับในช่องรื้อถอน":"นับในช่องก่อสร้าง";
+}
+el("headType").onchange=preview14;
+for(const m of ["IN","RM"])on("mode"+m+"14",()=>chooseMode14(m));
 on("addHead",()=>{
-  const value=val("headNew");if(!value)return;
-  if(!heads.includes(value)){
-    heads.push(value);el("headType").add(new Option(value,value));
-    try{localStorage.setItem("gisdesign.pea-hky-heads",JSON.stringify(heads.slice(9)))}catch{alert("ใช้ได้เฉพาะครั้งนี้ บันทึกตัวเลือกไม่ได้")}
+  const input=val("headNew");if(!base14(input))return;
+  const m=selected14,name=label14(input,m);
+  if(!headSets14[m].some(x=>norm14(x)===norm14(name))){
+    append14(custom14[m],name);
+    try{localStorage.setItem(storage14+(m==="RM"?".rm":""),JSON.stringify(custom14[m].map(base14)))}catch{alert("ใช้ได้เฉพาะครั้งนี้ บันทึกตัวเลือกไม่ได้")}
   }
-  setVal("headType",value);setVal("headNew","");
+  chooseMode14(m,name);setVal("headNew","");
 });
+
 function update5(g,attrs={}){
   g.attributes={...g.attributes,...attrs};g.symbol=symbolFor(g.attributes);
   refreshSketchLabelsAndSummary();paintSoon();
@@ -4156,16 +4240,36 @@ on("placeText",()=>{
   else startPlace("note_text",a);
 });
 function showHead(t){
-  headTarget=t;if(t.g)setVal("headType",t.g.attributes.text);
+  headTarget=t;
+  const a=t.g?.attributes;
+  setVal("headNew","");
+  chooseMode14(a?mode14(a):selected14,a?.text||"",!!a);
+  el("placeHead").textContent=t.g?"บันทึกการเปลี่ยนแปลง":"วางที่เสาต้นนี้";
   el("headDialog").showModal();
 }
 on("placeHead",()=>{
+  const text=val("headType");if(!text)return;
+  const {p,id,g}=headTarget,attrs=head14(text,selected14);
   el("headDialog").close();
-  const text=val("headType"),{p,id,g}=headTarget;
-  if(g){update5(g,{text});return;}
+  if(g){update5(g,attrs);return;}
   const size=15,unit=resolution();
-  put5(pt(plus(p,[(16+text.length*4.2)*unit,16*unit])),{kind:"new_head",family:"Prompt",size,text,italic:true,unit,ref:id,pole:ll(p),color:inkBlue});
+  const samePole=graphicList().filter(q=>q.attributes.kind==="new_head"&&q.attributes.pole&&dist(localLL(q.attributes.pole),p)<.02);
+    // Existing labels may have been moved or changed from IN to RM. Use their actual position.
+  const sign=selected14==="RM"?-1:1;
+  const occupied=samePole.map(q=>{
+    const a=q.attributes,[w,h]=pointSize(a,labelMeasure11),angle=(a.angle||0)*rad;
+    return {y:(toLocal(q.geometry)[1]-p[1])/unit,half:(Math.abs(Math.sin(angle))*w+Math.abs(Math.cos(angle))*h)*worldScale(a,unit)/2};
+  });
+  let dy=sign*18;
+  const busy=y=>occupied.some(b=>Math.abs(y-b.y)<b.half+13);
+  if(busy(dy)&&!busy(-dy))dy=-dy;
+  if(busy(dy))dy=sign*occupied.reduce((v,b)=>Math.max(v,sign*b.y+b.half+14),18);
+  const dx=16+pointSize({...attrs,size,italic:true},labelMeasure11)[0]/2;
+put5(pt(plus(p,[dx*unit,dy*unit])),{kind:"new_head",size,italic:true,unit,ref:id,pole:ll(p),...attrs});
 });
+
+
+
 el("takePicture").onchange=async e=>{
   const file=e.target.files[0],origin=current;e.target.value="";
   if(!file)return;
@@ -5902,8 +6006,8 @@ el("update8").addEventListener("close",()=>{if(finished8)location.reload()});
 ;// SL1. One stored correction per project and material, independent of the map viewport.
 (()=>{
 let sheet="";
-const original=[["ที่","รหัสพัสดุ","ชื่อพัสดุ/ชุด Set","ก่อสร้าง","รื้อถอน","นำกลับมาใช้","ใช้นับกับสัญลักษณ์"],[null,"set10031","CLEVIS, FLAT STEEL INST. ON LT. POLE, INSULATOR TANGENT",null,null,null,"R1[8] หรือ R1[9]"],[null,"set10032","CLEVIS, FLAT STEEL INST. ON LT. POLE, INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[8] หรือ R1DE[9]"],[null,"set10071","CLEVIS, FLAT STEEL INST. ON LT. POLE, INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[8] หรือ R1DDE[9]"],[null,"set10131","CLEVIS, FLAT STEEL INST. UNDER HT. (12 M.), INSULATOR TANGENT",null,null,null,"R1[12]"],[null,"set10132","CLEVIS, FLAT STEEL INST. UNDER HT. (12 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[12]"],[null,"set10171","CLEVIS, FLAT STEEL INST. ON HT. (12 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[12]"],[null,"set10431","CLEVIS, FLAT STEEL INST. UNDER HT. (12.20 M.), INSULATOR TANGENT",null,null,null,"R1[12.20]"],[null,"set10432","CLEVIS, FLAT STEEL INST. UNDER HT. (12.20 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[12.20]"],[null,"set10471","CLEVIS, FLAT STEEL INST. UNDER HT. (12.20 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[12.20]"],[null,"set10231","CLEVIS, FLAT STEEL INST. UNDER HT. (14 M.), INSULATOR TANGENT",null,null,null,"R1[14]"],[null,"set10232","CLEVIS, FLAT STEEL INST. UNDER HT. (14 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[14]"],[null,"set10266","CLEVIS, FLAT STEEL INST. UNDER HT. (14 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[14]"],[null,"set10331","CLEVIS, FLAT STEEL INST. UNDER HT. (14.30 M.), INSULATOR TANGENT",null,null,null,"R1[14.30]"],[null,"set10332","CLEVIS, FLAT STEEL INST. UNDER HT. (14.30 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[14.30]"],[null,"set10366","CLEVIS, FLAT STEEL INST. ON HT. (14.30 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[14.30]"],[null,"1020070000","CABLE,AL,COMPACT STRANDED,PVCINSULATED,750 V. 75 DEG.C, 25 DQ.MM. TIS.293",null,null,null,"ใช้งานทุกครั้ง "],[null,"set14464","SET OF PHOTO ELECTRIC CONTROL,1 PHASE 220 V. 30 A.",null,null,null,"ใช้งานทุกครั้ง"],[null,"1040000300","LIGHTNING ARRESTER 250-500 V. 2.5-5.0 kA.",null,null,null,"ใช้งานทุกครั้ง"],[null,"1040020100","L.T. FUSE-SWITCHES 1x400 A. 500 V.",null,null,null,"ใช้งานทุกครั้ง"],[null,"1020420102","CABLE LUG,NEMA HOLE,COMPRESSION TYPE,AL 50 SQ.MM.",null,null,null,"ใช้งานทุกครั้ง"],[null,"set14011","LT. FUSE, 10 KVA. 1-P, 2-WIRE (50 AMP.)",null,null,null,"ใช้งานทุกครั้ง"],[null,"1020300102","CONNECTOR,PARALLEL GROOVE,DOUBLE BOLT,AL,AL-ALLOY AND ACSR 25-95 SQ.MM.",null,null,null,"ใช้งานทุกครั้ง"]];
-const cache="gisdesign.pea.sl1.source."+sheet;
+const original=[["ที่","รหัสพัสดุ","ชื่อพัสดุ/ชุด Set","ก่อสร้าง","รื้อถอน","นำกลับมาใช้","ใช้นับกับสัญลักษณ์ กรณีติดตั้งใหม่ IN","ใช้นับกับสัญลักษณ์ กรณีรื้อถอน RM"],[null,"set10031","CLEVIS, FLAT STEEL INST. ON LT. POLE, INSULATOR TANGENT",null,null,null,"R1[8]IN หรือ R1[9]IN","R1[8]RM หรือ R1[9]RM"],[null,"set10032","CLEVIS, FLAT STEEL INST. ON LT. POLE, INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[8]IN หรือ R1DE[9]IN","R1DE[8]RM หรือ R1DE[9]RM"],[null,"set10071","CLEVIS, FLAT STEEL INST. ON LT. POLE, INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[8]IN หรือ R1DDE[9]IN","R1DDE[8]RM หรือ R1DDE[9]RM"],[null,"set10131","CLEVIS, FLAT STEEL INST. UNDER HT. (12 M.), INSULATOR TANGENT",null,null,null,"R1[12]IN","R1[12]RM"],[null,"set10132","CLEVIS, FLAT STEEL INST. UNDER HT. (12 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[12]IN","R1DE[12]RM"],[null,"set10171","CLEVIS, FLAT STEEL INST. ON HT. (12 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[12]IN","R1DDE[12]RM"],[null,"set10431","CLEVIS, FLAT STEEL INST. UNDER HT. (12.20 M.), INSULATOR TANGENT",null,null,null,"R1[12.20]IN","R1[12.20]RM"],[null,"set10432","CLEVIS, FLAT STEEL INST. UNDER HT. (12.20 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[12.20]IN","R1DE[12.20]RM"],[null,"set10471","CLEVIS, FLAT STEEL INST. UNDER HT. (12.20 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[12.20]IN","R1DDE[12.20]RM"],[null,"set10231","CLEVIS, FLAT STEEL INST. UNDER HT. (14 M.), INSULATOR TANGENT",null,null,null,"R1[14]IN","R1[14]RM"],[null,"set10232","CLEVIS, FLAT STEEL INST. UNDER HT. (14 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[14]IN","R1DE[14]RM"],[null,"set10266","CLEVIS, FLAT STEEL INST. UNDER HT. (14 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[14]IN","R1DDE[14]RM"],[null,"set10331","CLEVIS, FLAT STEEL INST. UNDER HT. (14.30 M.), INSULATOR TANGENT",null,null,null,"R1[14.30]IN","R1[14.30]RM"],[null,"set10332","CLEVIS, FLAT STEEL INST. UNDER HT. (14.30 M.), INSULATOR DE 25-35 SQ.MM.",null,null,null,"R1DE[14.30]IN","R1DE[14.30]RM"],[null,"set10366","CLEVIS, FLAT STEEL INST. ON HT. (14.30 M.), INSULATOR DDE 25-35 SQ.MM.",null,null,null,"R1DDE[14.30]IN","R1DDE[14.30]RM"],[null,"1020070000","CABLE,AL,COMPACT STRANDED,PVCINSULATED,750 V. 75 DEG.C, 25 DQ.MM. TIS.293",null,null,null,"ใช้งานทุกครั้ง ","ใช้งานทุกครั้ง "],[null,"set14464","SET OF PHOTO ELECTRIC CONTROL,1 PHASE 220 V. 30 A.",null,null,null,"ใช้งานทุกครั้ง","ใช้งานทุกครั้ง"],[null,"1040000300","LIGHTNING ARRESTER 250-500 V. 2.5-5.0 kA.",null,null,null,"ใช้งานทุกครั้ง","ใช้งานทุกครั้ง"],[null,"1040020100","L.T. FUSE-SWITCHES 1x400 A. 500 V.",null,null,null,"ใช้งานทุกครั้ง","ใช้งานทุกครั้ง"],[null,"1020420102","CABLE LUG,NEMA HOLE,COMPRESSION TYPE,AL 50 SQ.MM.",null,null,null,"ใช้งานทุกครั้ง","ใช้งานทุกครั้ง"],[null,"set14011","LT. FUSE, 10 KVA. 1-P, 2-WIRE (50 AMP.)",null,null,null,"ใช้งานทุกครั้ง","ใช้งานทุกครั้ง"],[null,"1020300102","CONNECTOR,PARALLEL GROOVE,DOUBLE BOLT,AL,AL-ALLOY AND ACSR 25-95 SQ.MM.",null,null,null,"ใช้งานทุกครั้ง","ใช้งานทุกครั้ง"]];
+const cache="gisdesign.pea.sl1.in-rm.v14."+sheet;
 const dialog=el("sl9"),page=el("slPage9");
 const fields={drawing:"เลขที่แผนผัง",region:"เขต",name:"ชื่องาน",sub:"ชื่องานย่อย",investment:"1. การลงทุน",asset:"2. ทรัพย์สิน",wire:"3. ค่าแรงพาดสาย",other:"4. ค่าแรงอื่น ๆ",tree:"5. การตัดต้นไม้",distance:"6. ระยะทางตัดต้นไม้ (กม.)",returnKm:"7. ระยะทางนำกลับมาใช้ (กม.)",transport:"8. การขนส่ง",date:"วันที่คำนวณ",price:"ราคาพัสดุงวดที่",version:"Version",survey:"ผู้สำรวจ",estimator:"ผู้ประมาณการ",reviewer:"ผู้ตรวจสอบ"};
 const normalize=x=>String(x??"").normalize("NFKC").toUpperCase().replace(/\s+/g,"");
@@ -5911,18 +6015,26 @@ const alternatives=s=>String(s||"").split(/หรือ|[,;|\n]/).map(v=>v.trim(
 let catalog,stamp="ข้อมูลจากชีตที่มากับแอป",snapshot,estimate,automatic,defaults,pageIndex=0,pages=[],timer,saveTimer,printing=false,reading=false;
 function catalogOf(rows){
   const header=rows[0]||[];
-  for(const i of [1,2,6])if(normalize(header[i])!==normalize(original[0][i]))throw Error("ตรวจหัวคอลัมน์ B, C และ G");
+  for(const i of [1,2,6,7])if(normalize(header[i])!==normalize(original[0][i]))throw Error("ตรวจหัวคอลัมน์ B, C, G (IN) และ H (RM)");
   const list=[],seen=new Set();
   for(const r of rows.slice(1)){
-    const rule=String(r[6]||"").trim();
-    if(!rule)continue;
+    const rules=[6,7].map(i=>String(r[i]??"").trim());
+    if(!rules.some(Boolean))continue;
     const code=String(r[1]??"").trim(),desc=String(r[2]??"").trim(),key=normalize(code);
     if(!code||!desc||seen.has(key)||!/^[-A-Z0-9_.\/]+$/.test(key))throw Error("ตรวจรหัสพัสดุซ้ำหรือข้อมูลไม่ครบ "+code);
     seen.add(key);
-    const always=normalize(rule)==="ใช้งานทุกครั้ง";
-    list.push({code,desc,key,always,tokens:always?[]:alternatives(rule),qty:String(r[3]??"").trim().replaceAll(",","")});
+    const row={code,desc,key,always:false,IN:[],RM:[],qty:String(r[3]??"").trim().replaceAll(",","")};
+    for(const [i,m] of ["IN","RM"].entries()){
+      for(const token of alternatives(rules[i])){
+        if(normalize(token)==="ใช้งานทุกครั้ง"){row.always=true;continue}
+        const suffix=token.match(/(?:\]|\s)(IN|RM)$/i)?.[1];
+        if(suffix&&suffix.toUpperCase()!==m)throw Error("ตรวจสัญลักษณ์ "+token+" ที่รหัส "+code);
+        append14(row[m],label14(token,m));
+      }
+    }
+    list.push(row);
   }
-  if(!list.some(x=>x.always)||!list.some(x=>x.tokens.length))throw Error("ไม่พบกฎนับครบทั้งสองประเภท");
+  if(!list.length||!list.some(r=>r.IN.length||r.RM.length))throw Error("ไม่พบกฎนับหัวเสา");
   return list;
 }
 catalog=catalogOf(original);
@@ -5931,55 +6043,71 @@ try{
  if(data){catalog=catalogOf(data.rows);stamp=data.stamp}
 }catch{}
 function headOptions(){
-  for(const token of catalog.flatMap(r=>r.tokens)){
-    if(/^R[\dA-Z.]+\[[\d.]+\]$/i.test(token)&&!heads.some(h=>normalize(h)===normalize(token))){
-      heads.push(token);el("headType").add(new Option(token,token));
-    }
+  for(const m of ["IN","RM"]){
+    const names=headSets14[m];names.length=0;
+    for(const row of catalog)for(const token of row[m])append14(names,token);
+    names.sort((a,b)=>{
+      const height=s=>Number(s.match(/\[([\d.]+)\]/)?.[1]||Infinity);
+      return height(a)-height(b);
+    });
   }
+  chooseMode14(selected14);
 }
 headOptions();
 function countSketch(){
- const counts=new globalThis.Map();
- let la=0,total=0,meters=0,lamps=0,poles=0;
+ const counts=new globalThis.Map(),totals={IN:0,RM:0};
+ let la=0,meters=0,lamps=0,poles=0;
  for(const g of sketchLayer.graphics.toArray()){
    const a=g.attributes||{};
    if(a.kind==="new_head"&&normalize(a.text)){
-      const n=normalize(a.text);
-      counts.set(n,(counts.get(n)||0)+1);total++;
+      const m=mode14(a),n=normalize(label14(a.text,m));
+      counts.set(n,(counts.get(n)||0)+1);totals[m]++;
    }
    if(a.kind==="new_la")la++;
    if(a.kind==="new_line")meters+=computeLineLengthMeters(g.geometry);
    if(a.kind==="new_pole")poles++;
    if(a.kind==="new_light")lamps++;
  }
- return {counts,la,total,lamps,poles,meters:+meters.toFixed(2)};
+ return {counts,la,totals,lamps,poles,meters:+meters.toFixed(2)};
 }
 function calculate(){
- const {counts,la,total,lamps,poles,meters}=snapshot;
+ const {counts,la,totals,lamps,poles,meters}=snapshot;
  automatic=[];const used=new Set();
  for(const row of catalog){
-    const keys=[...new Set(row.tokens.map(normalize))].filter(k=>counts.has(k));
-    if(!row.always&&!keys.length)continue;
-    for(const k of keys)used.add(k);
-    let note="ใช้ทุกครั้ง",qty=row.qty;
-    if(!row.always){
-      qty=keys.reduce((n,k)=>n+counts.get(k),0);
-      note=keys.map(k=>k+" × "+counts.get(k)).join(" + ");
-    }else if(row.key==="1040000300"){
+    const notes=[];
+    function countColumn(mode){
+      let n=0;
+      for(const token of row[mode]){
+        const key=normalize(token),v=counts.get(key)||0;
+        if(!v)continue;
+        used.add(key);notes.push(token+" × "+v);n+=v;
+      }
+      return n;
+    }
+    const installed=countColumn("IN"),removed=countColumn("RM");
+    if(!row.always&&!installed&&!removed)continue;
+    let note=notes.join(" · ")||"ใช้ทุกครั้ง",qty=installed||(row.always?row.qty:"");
+    if(row.always&&row.key==="1040000300"){
       qty=la||"";note+=" · ล่อฟ้า "+la+" ชุด";
-    }else if(row.key==="1020070000"){
+    }else if(row.always&&row.key==="1020070000"){
       qty=meters||"";note+=" · สาย 1-25AW "+meters+" ม.";
     }
-    automatic.push({id:row.key,note,code:row.code,desc:row.desc,qty:String(qty),remove:"",reuse:""});
+    automatic.push({id:row.key,note,code:row.code,desc:row.desc,qty:String(qty),remove:String(removed||""),reuse:""});
  }
  const summary=el("summary9");
- summary.replaceChildren(control("strong","หัวเสา "+total+" ชุด  ·  ล่อฟ้า "+la+" ชุด"));
- for(const [k,n] of counts)summary.append(control("span",k+"  ×  "+n));
+ summary.replaceChildren(control("strong","หัวเสา "+(totals.IN+totals.RM)+" ชุด  ·  ล่อฟ้า "+la+" ชุด"));
+ for(const m of ["IN","RM"]){
+   const line=control("div","");line.className="headSummary14 "+m;
+   line.append(control("b",(m==="IN"?"ติดตั้งใหม่ IN":"รื้อถอน RM")+" · "+totals[m]+" ชุด"));
+   for(const [k,n] of counts)if(k.endsWith(m))line.append(control("span",k+" × "+n));
+   summary.append(line);
+ }
  summary.append(control("small","ทั้งงาน · สาย "+meters+" ม.  /  เสา "+poles+" ต้น  /  ดวงโคม "+lamps+" ดวง"));
  const unmatched=[...counts.keys()].filter(k=>!used.has(k));
  if(unmatched.length)summary.append(control("small","ไม่มีรหัสตรงในชีต จึงไม่นำลง SL1 • "+unmatched.join(", ")));
  el("source9").textContent="Set ไฟสาธารณะ · "+catalog.length+" รายการ · "+stamp;
 }
+
 function rowsNow(){
  return [...automatic.map(a=>({...a,...estimate.edits[a.id]})),...estimate.manual];
 }
@@ -6026,13 +6154,13 @@ function drawRows(){
          if(v===automatic[i][k])delete edit[k];else edit[k]=v;
          if(!Object.keys(edit).length)delete estimate.edits[row.id];
          reset.hidden=!estimate.edits[row.id];item.classList.toggle("edited9",!reset.hidden);
-         hint.textContent=edit.qty!==undefined?"แก้ยอดเอง":"ตามแบบ";
+         hint.textContent=edit.qty!==undefined||edit.remove!==undefined?"แก้ยอดเอง":"ตามแบบ";
        }
      },type,k==="desc"?320:24);
      input.dataset.field=k;
      if(type==="number")input.placeholder="—";
    }
-   const hint=control("small",manual?"เพิ่มเอง":estimate.edits[row.id]?.qty!==undefined?"แก้ยอดเอง":"ตามแบบ");
+   const hint=control("small",manual?"เพิ่มเอง":estimate.edits[row.id]?.qty!==undefined||estimate.edits[row.id]?.remove!==undefined?"แก้ยอดเอง":"ตามแบบ");
    item.append(hint);box.append(item);
  }
 }
@@ -6051,7 +6179,7 @@ async function refresh(file){
    let text;
    if(file)text=await file.text();
    else{
-      const response=await fetch("https://docs.google.com/spreadsheets/d/"+sheet+"/export?format=csv&gid=0&range=A1:G",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(16000)});
+      const response=await fetch("https://docs.google.com/spreadsheets/d/"+sheet+"/export?format=csv&gid=0&range=A1:H",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(16000)});
       if(!response.ok)throw Error("อ่านชีตไม่ได้");
       text=await response.text();
    }
@@ -6170,8 +6298,8 @@ function render(){
  paint(page,pageIndex,1.6);
  el("pages9").textContent="A4  ·  "+(pageIndex+1)+" / "+pages.length;
  el("prev9").disabled=pageIndex===0;el("next9").disabled=pageIndex===pages.length-1;
- const empty=rowsNow().filter(r=>!String(r.qty).trim()).length;
- el("status9").textContent=empty?"ยังไม่ระบุยอดก่อสร้าง "+empty+" รายการ · พิมพ์เป็นขีด":"รวมทุกสัญลักษณ์ที่วาดในงานนี้";
+ const empty=rowsNow().filter(r=>![r.qty,r.remove,r.reuse].some(v=>String(v??"").trim())).length;
+ el("status9").textContent=empty?"ยังไม่ระบุจำนวน "+empty+" รายการ · พิมพ์เป็นขีด":"รวมทุกสัญลักษณ์ที่วาดในงานนี้";
 }
 function review(yes){
  dialog.classList.toggle("review9",yes);
